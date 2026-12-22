@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بنك أسئلة العلاج الإشعاعي | Radiotherapy Quiz</title>
+  <style>
+    :root {
+      --bg-a: #f0f5f9;
+      --bg-b: #e2edf5;
+      --surface: #ffffff;
+      --surface-soft: #f7fafc;
+      --navy: #143652;
+      --navy-mid: #1f4f73;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --accent-line: #d4e3ee;
+      --text: #182c3e;
+      --muted: #567085;
+      --ok: #15803d;
+      --ok-bg: #ecfdf3;
+      --ok-border: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --shadow-sm: 0 4px 12px rgba(20, 54, 82, 0.06);
+      --shadow-md: 0 12px 30px rgba(20, 54, 82, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Segoe UI", Tahoma, Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(15, 118, 110, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(20, 54, 82, 0.09), transparent 42%),
+        linear-gradient(160deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      align-self: flex-start;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .sound-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .sound-btn:active { transform: scale(0.95); }
+    .sound-btn.muted {
+      background: rgba(15, 23, 42, 0.35);
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      animation: slideFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Lecture Cards Grid */
+    .lec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .lec-grid { grid-template-columns: 1fr; }
+    }
+
+    .lec-card {
+      position: relative;
+      text-align: right;
+      background: linear-gradient(145deg, #ffffff, var(--surface-soft));
+      border: 1.5px solid var(--accent-line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.22s ease,
+        background 0.2s ease;
+      overflow: hidden;
+    }
+
+    .lec-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--teal), var(--navy-mid));
+      opacity: 0.75;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .lec-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14);
+    }
+
+    .lec-card:active {
+      transform: scale(0.97);
+    }
+
+    .lec-card.selected {
+      border-color: var(--teal);
+      background: linear-gradient(145deg, var(--teal-soft), #f0f9f8);
+      transform: scale(1.02);
+    }
+
+    .lec-card.selected::before {
+      width: 7px;
+      opacity: 1;
+    }
+
+    .lec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-right: 6px;
+    }
+
+    .lec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 54, 82, 0.08);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .lec-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(15, 118, 110, 0.10);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .lec-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+      padding-right: 6px;
+      line-height: 1.35;
+    }
+
+    .lec-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-right: 6px;
+    }
+
+    /* Settings Panel */
+    .selected-banner {
+      background: linear-gradient(135deg, var(--teal-soft), #eef5fa);
+      border: 1px solid #b8dcd6;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .selected-banner strong { color: var(--navy); font-size: 0.98rem; }
+    .selected-banner span { color: var(--muted); font-size: 0.84rem; direction: ltr; }
+
+    .setting-group {
+      margin-bottom: 18px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 9px;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .choice-row.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 520px) {
+      .choice-row { grid-template-columns: 1fr; }
+    }
+
+    .choice-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent-line);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s ease,
+        background 0.18s ease,
+        color 0.18s ease;
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-mid);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .choice-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(20, 54, 82, 0.18);
+      transform: scale(1.02);
+    }
+
+    .choice-btn small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--accent-line);
+    }
+
+    .btn {
+      border: 1.5px solid var(--accent-line);
+      background: var(--surface-soft);
+      color: var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--teal), var(--navy-mid));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    /* Quiz Screen */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #b8dcd6;
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .timer.low {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: var(--bad-border);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e7eff5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--navy-mid));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--accent-line);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+      transition:
+        transform 0.16s ease,
+        border-color 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy-mid);
+      transform: translateX(3px);
+      background: #fafdff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #edf3f8;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+      transform: scale(1.01);
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--bad);
+      color: #ffffff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      animation: slideFade 0.22s ease;
+    }
+
+    .feedback-bar.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .feedback-bar.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid var(--bad-border);
+    }
+
+    .shake {
+      animation: shakeX 0.38s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Confetti */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -14px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall 1.15s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Result Screen */
+    .score-card {
+      background: linear-gradient(145deg, var(--navy), var(--navy-mid));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .score-pct {
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .score-desc {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.82rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+
+    .next-part-banner {
+      background: linear-gradient(135deg, var(--teal-soft), #eef6fa);
+      border: 1.5px solid #9ad0c7;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .next-part-banner p {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--accent-line);
+      border-right: 4px solid var(--bad);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .review-q {
+      direction: ltr;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .review-ans {
+      direction: ltr;
+      text-align: left;
+      font-size: 0.86rem;
+      margin: 4px 0;
+    }
+
+    .review-ans.good { color: var(--ok); font-weight: 700; }
+    .review-ans.mine { color: var(--bad); }
+
+    .empty-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <h1>بنك أسئلة العلاج الإشعاعي</h1>
+        <p>Radiotherapy • جامعة وارث الأنبياء • 8 محاضرات (356 سؤالاً)</p>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button" aria-label="تبديل الصوت">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">الصوت مفعّل</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- الشاشة الأولى: اختيار المحاضرة -->
+      <section id="screenLectures" class="screen">
+        <h2 class="section-title">اختر المحاضرة المطلوبة</h2>
+        <p class="section-sub">اضغط على أي محاضرة للانتقال إلى إعدادات الاختبار (يمكنك اختيار المحاضرة كاملةً أو تقسيمها إلى نصفين).</p>
+        <div id="lecturesGrid" class="lec-grid"></div>
+      </section>
+
+      <!-- الشاشة الثانية: إعدادات الاختبار -->
+      <section id="screenSettings" class="screen hidden">
+        <div class="selected-banner">
+          <strong id="selectedLecAr"></strong>
+          <span id="selectedLecEn"></span>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">١. نوع الأسئلة</label>
+          <div class="choice-row" id="typeChoices">
+            <button type="button" class="choice-btn active" data-value="both">الكل<small id="countBoth"></small></button>
+            <button type="button" class="choice-btn" data-value="mcq">اختيار من متعدد (MCQ)<small id="countMcq"></small></button>
+            <button type="button" class="choice-btn" data-value="tf">صح أو خطأ (T/F)<small id="countTf"></small></button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">٢. ترتيب عرض الأسئلة</label>
+          <div class="choice-row two" id="orderChoices">
+            <button type="button" class="choice-btn active" data-value="shuffle">ترتيب عشوائي<small>توزيع متجدد في كل محاولة</small></button>
+            <button type="button" class="choice-btn" data-value="sequential">حسب التسلسل<small>وفق ترتيب المحاضرة الأصلي</small></button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">٣. نطاق الأسئلة</label>
+          <div class="choice-row" id="splitChoices">
+            <button type="button" class="choice-btn active" data-value="full">المحاضرة كاملةً<small id="labelFull"></small></button>
+            <button type="button" class="choice-btn" data-value="part1">الجزء الأول فقط<small id="labelPart1"></small></button>
+            <button type="button" class="choice-btn" data-value="part2">الجزء الثاني فقط<small id="labelPart2"></small></button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="backToLectures" class="btn secondary">العودة إلى المحاضرات</button>
+          <button type="button" id="startQuizBtn" class="btn primary">ابدأ الاختبار الآن</button>
+        </div>
+      </section>
+
+      <!-- الشاشة الثالثة: الاختبار -->
+      <section id="screenQuiz" class="screen hidden">
+        <div class="quiz-meta">
+          <span class="pill" id="quizHeaderInfo"></span>
+          <span class="timer" id="timerBadge">⏱ <span id="timerSec">40</span> ثانية</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="questionCard" class="question-box">
+          <span class="q-tag" id="qTag"></span>
+          <p class="q-text" id="qText"></p>
+        </div>
+
+        <div id="optionsContainer" class="options"></div>
+        <div id="feedbackBar" class="feedback-bar hidden"></div>
+
+        <div class="actions">
+          <button type="button" id="finishEarlyBtn" class="btn secondary">إنهاء وعرض النتيجة</button>
+          <button type="button" id="nextQuestionBtn" class="btn primary" disabled>السؤال التالي</button>
+        </div>
+      </section>
+
+      <!-- الشاشة الرابعة: النتيجة والمراجعة -->
+      <section id="screenResult" class="screen hidden">
+        <div class="score-card">
+          <p class="score-pct" id="scorePct">0%</p>
+          <p class="score-desc" id="scoreMessage"></p>
+          <div class="stats-row">
+            <div class="stat-box"><strong id="statTotal">0</strong>الإجمالي</div>
+            <div class="stat-box"><strong id="statCorrect">0</strong>صحيحة</div>
+            <div class="stat-box"><strong id="statWrong">0</strong>خاطئة</div>
+          </div>
+        </div>
+
+        <div id="nextPartBanner" class="next-part-banner hidden">
+          <p id="nextPartText"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="startPart2Btn" class="btn primary"></button>
+            <button type="button" id="exitAfterPart1Btn" class="btn secondary">الخروج إلى القائمة الرئيسية</button>
+          </div>
+        </div>
+
+        <h3 class="section-title" style="margin-bottom:10px;">مراجعة الإجابات الخاطئة</h3>
+        <div id="reviewList" class="review-list"></div>
+
+        <div class="actions">
+          <button type="button" id="retryWrongBtn" class="btn secondary">إعادة الأسئلة الخاطئة فقط</button>
+          <button type="button" id="homeBtn" class="btn primary">العودة إلى القائمة الرئيسية</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const LECTURES = [{"num": 1, "title": "Introduction to Radiation Therapy", "mcqCount": 33, "tfCount": 12, "total": 45}, {"num": 2, "title": "Radiation Biology", "mcqCount": 33, "tfCount": 12, "total": 45}, {"num": 3, "title": "Exposure and Absorbed Dose", "mcqCount": 33, "tfCount": 12, "total": 45}, {"num": 4, "title": "Radiation Interactions with Human Cells", "mcqCount": 33, "tfCount": 12, "total": 45}, {"num": 5, "title": "Free Radicals and Cancer", "mcqCount": 32, "tfCount": 12, "total": 44}, {"num": 6, "title": "Principles of Radiation Therapy", "mcqCount": 32, "tfCount": 12, "total": 44}, {"num": 7, "title": "Radiation Sources and Treatment Machines", "mcqCount": 32, "tfCount": 12, "total": 44}, {"num": 8, "title": "Radiotherapy Simulation and Treatment Planning", "mcqCount": 32, "tfCount": 12, "total": 44}];
+    const QUESTIONS = [{"id": "004", "lec": 1, "type": "mcq", "q": "Acceptance testing confirms a machine meets vendor specifications. Why is commissioning still necessary?", "options": ["Clinical beam behavior and dose models must be validated", "Commissioning checks only long-term performance stability", "Commissioning replaces independent checks of clinical beam data", "Acceptance verifies only the planning objectives for each patient"], "answer": 0}, {"id": "005", "lec": 1, "type": "mcq", "q": "Two plans achieve similar target coverage, but one exposes substantially less normal tissue. Which planning objective favors the latter, other criteria being met?", "options": ["OAR sparing", "Higher total monitor units", "Increased dose outside the target", "Greater geometric uncertainty"], "answer": 0}, {"id": "009", "lec": 1, "type": "mcq", "q": "What distinguishes intrafraction monitoring from pretreatment setup verification?", "options": ["It assesses changes during irradiation rather than only before delivery", "It measures tumor histology before simulation", "It is synonymous with beam output calibration", "It replaces planning CT with dose calibration"], "answer": 0}, {"id": "011", "lec": 1, "type": "mcq", "q": "A physician revises the suspected clinical extent of a tumor while the measured setup uncertainty remains unchanged. Which delineation must be reconsidered first?", "options": ["Radiation isocenter", "PTV margin magnitude alone", "OAR definition by default", "CTV"], "answer": 3}, {"id": "014", "lec": 1, "type": "mcq", "q": "On a cumulative DVH, the plotted volume decreases as the dose threshold increases. What does this reflect?", "options": ["The organ volume decreases physically as its dose increases", "The prescribed dose progressively decreases during treatment", "The histogram displays dose per individual fraction only", "Fewer voxels receive at least a higher dose threshold"], "answer": 3}, {"id": "019", "lec": 1, "type": "mcq", "q": "A sealed treatment source is temporarily positioned within a tumor. Which modality is being used?", "options": ["Systemic radionuclide therapy", "External-beam radiotherapy", "Surface-guided radiotherapy", "Brachytherapy"], "answer": 3}, {"id": "024", "lec": 1, "type": "mcq", "q": "Which stereotactic technique is commonly used for selected extracranial lesions?", "options": ["Orthovoltage imaging", "SBRT", "LDR implantation", "Intracranial SRS"], "answer": 1}, {"id": "035", "lec": 1, "type": "mcq", "q": "Which patient-specific factor is especially relevant to systemic radionuclide therapy?", "options": ["Biological uptake and clearance of the administered radionuclide", "MLC leaf width alone", "The thickness of a LINAC flattening filter", "Gantry rotation speed alone"], "answer": 0}, {"id": "043", "lec": 1, "type": "mcq", "q": "A new planning system is installed. Which activity establishes its clinical beam model before routine patient use?", "options": ["Routine patient registration", "Commissioning and validation", "Scheduling the first fraction", "Tumor staging"], "answer": 1}, {"id": "050", "lec": 1, "type": "mcq", "q": "Which target volume represents clinically demonstrable tumor rather than an uncertainty margin?", "options": ["GTV", "OAR", "CTV", "PTV"], "answer": 0}, {"id": "085", "lec": 1, "type": "mcq", "q": "External surface alignment is excellent, but an internal target has moved relative to the surface. Which conclusion is appropriate?", "options": ["Surface alignment establishes internal position if the same marks are used", "Surface alignment cannot establish internal target alignment", "A rigid external correction necessarily restores the internal target geometry", "A surface match replaces verification of changes in internal anatomy"], "answer": 1}, {"id": "112", "lec": 1, "type": "mcq", "q": "Which technique uses optical information from the patient's external surface?", "options": ["Brachytherapy", "Systemic radionuclide therapy", "SGRT", "VMAT"], "answer": 2}, {"id": "128", "lec": 1, "type": "mcq", "q": "Two plans have identical target DVHs but their hottest voxels occupy different anatomical locations. Which evaluation resolves this difference?", "options": ["Compare cumulative DVH areas under the curves", "Compare only the total volumes of the targets", "Compare target Dmean and D95 values only", "Inspect spatial isodoses on patient images"], "answer": 3}, {"id": "136", "lec": 1, "type": "mcq", "q": "What information does a simulation CT primarily supply to a treatment planning system?", "options": ["Tumor histological grade and genetic profile", "Patient anatomy and information for tissue-density assignment", "Direct measurement of cellular radiosensitivity", "Daily delivered dose without calculation"], "answer": 1}, {"id": "149", "lec": 1, "type": "mcq", "q": "Which DNA lesion describes a chemical alteration of a nucleotide without necessarily breaking the DNA backbone?", "options": ["Base damage", "Double-strand break", "Chromosome segregation", "Single-strand break"], "answer": 0}, {"id": "152", "lec": 1, "type": "mcq", "q": "Which sequence best describes photon-beam production in a medical LINAC?", "options": ["Beam shaping, photon detection, electron injection, acceleration", "Electron injection, acceleration, photon production, beam shaping", "Photon production, electron acceleration, injection, patient registration", "Electron injection, dose calculation, photon production, CT imaging"], "answer": 1}, {"id": "154", "lec": 1, "type": "mcq", "q": "What is the purpose of independent verification in the treatment chain?", "options": ["To replace the prescription decision", "To ensure all patients receive identical plans", "To detect errors that may not be identified by the original process", "To eliminate the need for all clinical checks"], "answer": 2}, {"id": "157", "lec": 1, "type": "mcq", "q": "Which abbreviation identifies high-dose-rate brachytherapy?", "options": ["SGRT", "IMRT", "HDR", "IGRT"], "answer": 2}, {"id": "162", "lec": 1, "type": "mcq", "q": "Which pair of actions belongs to the preparation stage before dose optimization?", "options": ["Dose prescription verification and final treatment delivery only", "Routine output termination and source replacement", "Reproducible patient positioning and target delineation", "Beam delivery and post-delivery outcome assessment"], "answer": 2}, {"id": "163", "lec": 1, "type": "mcq", "q": "A non-coplanar stereotactic plan has excellent conformity. What additional issue must be evaluated before delivery?", "options": ["Collision clearance, geometric accuracy and end-to-end verification", "Only the number of contours drawn", "Only the mean photon energy in air", "Only the patient's tumor histology"], "answer": 0}, {"id": "165", "lec": 1, "type": "mcq", "q": "Why does a small displacement matter particularly when treating a small stereotactic target with a steep dose gradient?", "options": ["Displacement affects only the external patient surface, not the dose", "A smaller target eliminates uncertainty in beam isocenter position", "A steep gradient increases target dose uniformly regardless of position", "The displacement can shift the target toward a substantially lower-dose region"], "answer": 3}, {"id": "179", "lec": 1, "type": "mcq", "q": "Two courses deliver the same total absorbed dose but use different fraction sizes. Which conclusion is justified?", "options": ["Their treatment times must be identical", "Their tumor control probabilities must be equal", "Their normal-tissue effects are independent of fraction size", "Their biological effects may differ despite equal physical dose"], "answer": 3}, {"id": "190", "lec": 1, "type": "mcq", "q": "A region contains possible microscopic extension beyond the visible lesion. Which action addresses disease extent rather than setup uncertainty?", "options": ["Treat it as an imaging artifact without review", "Add it only as a machine calibration correction", "Record it exclusively as an OAR", "Include the region in the CTV as clinically indicated"], "answer": 3}, {"id": "195", "lec": 1, "type": "mcq", "q": "A complex plan passes delivery verification, but the record-and-verify system contains a different prescribed fraction dose. Which principle is illustrated?", "options": ["The fraction dose can be inferred solely from the QA measurement", "Independent checks of clinical and technical data remain necessary", "Machine output calibration takes precedence over clinical prescription", "Passing delivery QA validates the prescription entered in every system"], "answer": 1}, {"id": "200", "lec": 1, "type": "mcq", "q": "Why can brachytherapy concentrate dose around a localized target?", "options": ["The source is close to the target and dose falls rapidly with distance", "The dose is independent of the source position", "The source irradiates every tissue with uniform intensity", "The radiation produces no secondary charged particles"], "answer": 0}, {"id": "210", "lec": 1, "type": "mcq", "q": "Which physical event distinguishes ionizing radiation from radiation that lacks sufficient energy to ionize an atom?", "options": ["Increase in bulk temperature alone", "Removal of an orbital electron", "Emission of a sound wave", "Elastic deformation of a macroscopic object"], "answer": 1}, {"id": "218", "lec": 1, "type": "mcq", "q": "Plan A provides a very homogeneous target dose but substantial high-dose spill beyond the target; plan B reduces the spill while retaining appropriate coverage. Which improvement most directly distinguishes B?", "options": ["Reduced target radiosensitivity", "Increased prescribed fraction number", "Improved conformity", "Improved homogeneity necessarily"], "answer": 2}, {"id": "225", "lec": 1, "type": "mcq", "q": "Which feature differentiates a clinically useful OAR constraint from an arbitrary planning preference?", "options": ["It must always be identical for every treatment schedule", "It is tied to a relevant normal-tissue endpoint and treatment context", "It specifies the number of gantry angles alone", "It is defined solely by the prescribed target volume"], "answer": 1}, {"id": "235", "lec": 1, "type": "mcq", "q": "Which outcome best represents the intended cellular effect of therapeutic radiation on a tumor clonogen?", "options": ["Loss of sustained reproductive capacity", "An increase in mitotic proliferation", "A temporary increase in ATP production", "An increase in membrane temperature alone"], "answer": 0}, {"id": "241", "lec": 1, "type": "mcq", "q": "Which pair consists entirely of electromagnetic forms of ionizing radiation used in radiotherapy?", "options": ["Electrons and protons", "X-rays and gamma rays", "Gamma rays and protons", "X-rays and electrons"], "answer": 1}, {"id": "244", "lec": 1, "type": "mcq", "q": "A plan raises modeled TCP but also increases dose to a critical organ beyond the relevant constraint. What is the most defensible interpretation?", "options": ["Accept the plan on the basis of the higher TCP estimate", "Renormalize by mean target dose without reconsidering the OAR", "Evaluate the control gain against the critical-organ risk", "Approve the plan if its target conformity improves"], "answer": 2}, {"id": "252", "lec": 1, "type": "mcq", "q": "What differentiates VMAT from conventional static conformal fields?", "options": ["Fluence can be modulated during gantry rotation", "The patient must contain a sealed radioactive implant", "The treatment is delivered through systemic uptake", "The gantry cannot change its position"], "answer": 0}, {"id": "253", "lec": 1, "type": "mcq", "q": "An immobilization device is indexed differently on treatment day than during simulation. Which planning assumption is most directly threatened?", "options": ["The SI definition of absorbed dose", "The radioactive half-life of the beam source", "The chemical definition of ionization", "Reproduction of the planned patient geometry"], "answer": 3}, {"id": "272", "lec": 1, "type": "tf", "q": "Routine machine QA makes patient-specific verification unnecessary in every complex plan.", "options": ["True", "False"], "answer": 1}, {"id": "277", "lec": 1, "type": "tf", "q": "Immobilization is intended to improve reproducibility of the planned treatment position.", "options": ["True", "False"], "answer": 0}, {"id": "286", "lec": 1, "type": "tf", "q": "Beam generation and field shaping occur at distinct stages of a medical LINAC.", "options": ["True", "False"], "answer": 0}, {"id": "288", "lec": 1, "type": "tf", "q": "Photons and particulate radiation can both transport energy.", "options": ["True", "False"], "answer": 0}, {"id": "290", "lec": 1, "type": "tf", "q": "In external-beam treatment, the radiation source is outside the patient's body.", "options": ["True", "False"], "answer": 0}, {"id": "294", "lec": 1, "type": "tf", "q": "A steep spatial dose gradient makes the effect of a geometric displacement negligible for a small target.", "options": ["True", "False"], "answer": 1}, {"id": "304", "lec": 1, "type": "tf", "q": "An individual plan is proven deliverable solely because all routine machine performance tests are within tolerance.", "options": ["True", "False"], "answer": 1}, {"id": "322", "lec": 1, "type": "tf", "q": "The PTV is identical in meaning to the gross tumor volume.", "options": ["True", "False"], "answer": 1}, {"id": "327", "lec": 1, "type": "tf", "q": "Conformity and homogeneity describe exactly the same feature of a dose distribution.", "options": ["True", "False"], "answer": 1}, {"id": "328", "lec": 1, "type": "tf", "q": "A probability estimate of tumor control is not a guarantee of control for an individual patient.", "options": ["True", "False"], "answer": 0}, {"id": "331", "lec": 1, "type": "tf", "q": "Errors introduced during segmentation cannot influence a subsequently optimized dose distribution.", "options": ["True", "False"], "answer": 1}, {"id": "333", "lec": 1, "type": "tf", "q": "A temporary HDR source is necessarily left permanently inside the patient.", "options": ["True", "False"], "answer": 1}, {"id": "008", "lec": 2, "type": "mcq", "q": "At a dose equal to α/β, what property holds in the LQ model?", "options": ["The linear and quadratic contributions to log cell killing are equal", "The absorbed dose equals BED for every schedule", "The OER necessarily equals one", "The surviving fraction is exactly zero"], "answer": 0}, {"id": "015", "lec": 2, "type": "mcq", "q": "During a fractionated course, a subset of hypoxic clonogens receives improved oxygen supply before later fractions. Which process is most relevant?", "options": ["Nucleotide excision repair", "Repopulation", "Reoxygenation", "Cell-cycle arrest alone"], "answer": 2}, {"id": "028", "lec": 2, "type": "mcq", "q": "Two cultures receive 200 plated cells each and yield the same number of colonies after irradiation, but their control plating efficiencies differ. What is required for a valid survival comparison?", "options": ["Average the plating efficiencies and use the same factor for both", "Compare colony counts directly after normalizing by plated cell number alone", "Normalize both counts to the higher control plating efficiency", "Normalize each count to its own control plating efficiency"], "answer": 3}, {"id": "031", "lec": 2, "type": "mcq", "q": "A survival curve becomes steeper as dose increases. In an LQ interpretation with positive α and β, what explains this curvature?", "options": ["The quadratic contribution grows with the square of dose", "The surviving fraction increases with dose", "The linear contribution becomes independent of dose", "The α and β terms always cancel"], "answer": 0}, {"id": "032", "lec": 2, "type": "mcq", "q": "Why may low-LET and high-LET radiations have different biological effectiveness at equal absorbed dose?", "options": ["They necessarily transfer different total energy per unit mass", "The chemical response is independent of track structure", "They differ in spatial ionization density and resultant lesion complexity", "LET is identical to absorbed dose in all media"], "answer": 2}, {"id": "036", "lec": 2, "type": "mcq", "q": "A double-strand break is repaired by direct joining of DNA ends without using a homologous template. Which pathway is involved?", "options": ["BER", "NHEJ", "NER", "HR"], "answer": 1}, {"id": "041", "lec": 2, "type": "mcq", "q": "What is the expected surviving fraction of the LQ model at zero absorbed dose?", "options": ["e⁻¹", "0", "1", "α/β"], "answer": 2}, {"id": "054", "lec": 2, "type": "mcq", "q": "Which general cell-cycle tendency is described for radiation response?", "options": ["G2/M is often more sensitive than late S phase", "Late S is always the most sensitive phase", "Radiosensitivity is unrelated to cell state", "Every cell type shows identical cycle dependence"], "answer": 0}, {"id": "055", "lec": 2, "type": "mcq", "q": "For an equal total dose of 36 Gy, which schedule has the highest modeled BED for α/β = 3 Gy, assuming complete repair?", "options": ["12 fractions of 3 Gy", "24 fractions of 1.5 Gy", "18 fractions of 2 Gy", "6 fractions of 6 Gy"], "answer": 3}, {"id": "067", "lec": 2, "type": "mcq", "q": "Which statement best explains why survival-curve-derived BED does not by itself establish equal clinical tumor control?", "options": ["Equal BED establishes identical fractional and spatial dose distributions", "Equal BED implies equal number of initial clonogens", "BED describes tumor burden and survival without additional parameters", "Tumor burden, oxygenation and spatial dose can differ"], "answer": 3}, {"id": "068", "lec": 2, "type": "mcq", "q": "Radiation first ionizes water; the resulting reactive species then damage DNA. How is this mechanism classified?", "options": ["Homologous recombination", "Direct action only", "Indirect action", "Repopulation"], "answer": 2}, {"id": "073", "lec": 2, "type": "mcq", "q": "Why should a comparison of BED values state the assumed α/β ratio?", "options": ["The physical total dose is determined by α/β alone", "BED has a fixed value for all tissues at the same total dose", "The modeled biological effect depends on the tissue or endpoint parameter", "The ratio is the detector calibration coefficient"], "answer": 2}, {"id": "084", "lec": 2, "type": "mcq", "q": "A double-strand break occurs in a cell with a suitable intact homologous template. Which pathway is especially suited to template-guided repair?", "options": ["NER", "BER", "HR", "NHEJ"], "answer": 2}, {"id": "091", "lec": 2, "type": "mcq", "q": "If dose is doubled from D to 2D, the αD contribution to negative log survival changes by which factor?", "options": ["4", "2", "8", "1"], "answer": 1}, {"id": "105", "lec": 2, "type": "mcq", "q": "Which quantity describes energy transferred per unit length of a radiation track?", "options": ["Linear energy transfer", "Oxygen enhancement ratio", "Biologically effective dose", "Clonogenic surviving fraction"], "answer": 0}, {"id": "110", "lec": 2, "type": "mcq", "q": "A surviving fraction of 0.1 is obtained in a normalized clonogenic assay. What does this indicate?", "options": ["10% of the baseline colony-forming capacity remains", "90% of the plated cells necessarily disappeared immediately", "The control plating efficiency must have been 100%", "10% of the incident photon energy was absorbed"], "answer": 0}, {"id": "117", "lec": 2, "type": "mcq", "q": "For two cell systems with the same α but different positive β, which system has the lower predicted surviving fraction at the same nonzero dose?", "options": ["Both systems have the same survival because α is equal", "The system with smaller β", "The system with greater β", "The ordering cannot be determined without α/β for both"], "answer": 2}, {"id": "125", "lec": 2, "type": "mcq", "q": "For a cell system with α = 0.18 Gy⁻¹ and β = 0.06 Gy⁻², which component is larger at a single dose of 6 Gy?", "options": ["The quadratic component", "Both components are zero", "The components are equal", "The linear component"], "answer": 0}, {"id": "127", "lec": 2, "type": "mcq", "q": "A cell remains metabolically active for several days after irradiation but cannot form a colony. Which endpoint has occurred?", "options": ["Reoxygenation", "Successful replication without damage", "Loss of clonogenic survival", "Complete physical disappearance of the cell"], "answer": 2}, {"id": "150", "lec": 2, "type": "mcq", "q": "Which chemical process helps explain increased photon radiosensitivity in an oxygenated cell?", "options": ["Removal of all hydroxyl radicals before they can react", "Reaction of oxygen with radiation-induced DNA radicals to form less reversible lesions", "Complete inhibition of physical energy deposition", "Conversion of all DNA breaks into ATP"], "answer": 1}, {"id": "151", "lec": 2, "type": "mcq", "q": "Which pathway primarily addresses small altered bases in DNA?", "options": ["NER for bulky lesions", "HR", "NHEJ", "BER"], "answer": 3}, {"id": "156", "lec": 2, "type": "mcq", "q": "At equal total dose, why does increasing fraction size tend to increase modeled BED proportionally more for a low-α/β endpoint?", "options": ["The d/(α/β) term is more sensitive to d at low α/β", "A low α/β eliminates the quadratic contribution to cell killing", "A low α/β makes BED less sensitive to fraction size", "The equality of total dose cancels the fraction-size term"], "answer": 0}, {"id": "164", "lec": 2, "type": "mcq", "q": "Which condition violates a central assumption of the simple fractionated LQ BED equation when delivered fractions occur very close together?", "options": ["An equal dose delivered to each fraction", "Incomplete recovery of repairable damage between fractions", "An α/β value expressed in Gy", "The use of a specified biological endpoint"], "answer": 1}, {"id": "175", "lec": 2, "type": "mcq", "q": "What endpoint is assessed using a clonogenic assay?", "options": ["The total energy carried by incident photons", "The oxygen concentration in a treatment room", "The ability of a cell to form a lasting colony", "The number of ion pairs in air"], "answer": 2}, {"id": "182", "lec": 2, "type": "mcq", "q": "What is held constant when determining an OER from two dose-response curves?", "options": ["The oxygen concentration", "The physical absorbed dose", "The biological endpoint", "The number of initial DNA lesions regardless of outcome"], "answer": 2}, {"id": "191", "lec": 2, "type": "mcq", "q": "Which radiolysis product is characterized as a reducing species in irradiated water?", "options": ["Hydroxyl radical only", "An intact water molecule", "Hydrated electron", "Oxygen-enhanced DNA lesion"], "answer": 2}, {"id": "192", "lec": 2, "type": "mcq", "q": "If dose is increased from 2 Gy to 6 Gy, by what factor does the βD² contribution increase for fixed β?", "options": ["2", "9", "3", "6"], "answer": 1}, {"id": "197", "lec": 2, "type": "mcq", "q": "Two schedules yield equal BED using the simple equal-fraction equation, but one is greatly prolonged. Which limitation should be considered?", "options": ["Equal BED already accounts for differences in overall treatment time", "The α/β value uniquely determines tumor doubling time", "The simple equation omits explicit time-dependent repopulation", "Equal BED implies equal repair kinetics in both schedules"], "answer": 2}, {"id": "198", "lec": 2, "type": "mcq", "q": "Which lesion involves breaks in both strands of the DNA double helix?", "options": ["Double-strand break", "Single-strand break", "Isolated base modification", "Chromatin condensation alone"], "answer": 0}, {"id": "236", "lec": 2, "type": "mcq", "q": "Which term describes a persistent growth-arrest state in a surviving cell?", "options": ["Redistribution", "Angiogenesis", "Senescence", "Reoxygenation"], "answer": 2}, {"id": "237", "lec": 2, "type": "mcq", "q": "Two radiation qualities produce the same number of DNA lesions. Why might the densely ionizing quality cause more severe injury?", "options": ["All DSBs are repaired at the same rate regardless of clustering", "Nearby lesions may form complex clusters that resist accurate repair", "Sparse lesions become more complex because they are widely separated", "Total lesion number alone determines repair outcome"], "answer": 1}, {"id": "240", "lec": 2, "type": "mcq", "q": "Which pathway removes bulky, helix-distorting DNA lesions?", "options": ["Nucleotide excision repair", "Homologous recombination", "Reoxygenation", "Non-homologous end joining"], "answer": 0}, {"id": "257", "lec": 2, "type": "mcq", "q": "Irradiated cells remain viable until attempted mitosis, then fail to divide normally. Which type of outcome is most consistent?", "options": ["Accurate repair of all lesions", "Reoxygenation of all surviving cells", "An increase in control plating efficiency", "Mitotic failure with loss of reproductive capacity"], "answer": 3}, {"id": "262", "lec": 2, "type": "tf", "q": "Proliferation of surviving tumor cells may counteract treatment effectiveness during a prolonged course.", "options": ["True", "False"], "answer": 0}, {"id": "270", "lec": 2, "type": "tf", "q": "BER is the principal template-guided repair pathway for DNA double-strand breaks.", "options": ["True", "False"], "answer": 1}, {"id": "273", "lec": 2, "type": "tf", "q": "In the LQ survival equation, β has units of Gy⁻¹.", "options": ["True", "False"], "answer": 1}, {"id": "276", "lec": 2, "type": "tf", "q": "The hydroxyl radical can participate in molecular injury after water radiolysis.", "options": ["True", "False"], "answer": 0}, {"id": "285", "lec": 2, "type": "tf", "q": "An EQD2 value computed for one α/β ratio is automatically valid for every normal-tissue endpoint.", "options": ["True", "False"], "answer": 1}, {"id": "291", "lec": 2, "type": "tf", "q": "The number of colonies formed by unirradiated cells may be less than the number of cells plated.", "options": ["True", "False"], "answer": 0}, {"id": "311", "lec": 2, "type": "tf", "q": "Non-homologous end joining can sometimes repair DNA accurately.", "options": ["True", "False"], "answer": 0}, {"id": "312", "lec": 2, "type": "tf", "q": "Clonogenic death requires the immediate disappearance of the irradiated cell.", "options": ["True", "False"], "answer": 1}, {"id": "316", "lec": 2, "type": "tf", "q": "Lesions of equal numerical count necessarily have equal biological consequences, regardless of lesion clustering.", "options": ["True", "False"], "answer": 1}, {"id": "345", "lec": 2, "type": "tf", "q": "Water radiolysis can produce more than one reactive chemical species.", "options": ["True", "False"], "answer": 0}, {"id": "353", "lec": 2, "type": "tf", "q": "Oxygenation, repair capacity and cell state can modify response to a fixed physical dose.", "options": ["True", "False"], "answer": 0}, {"id": "355", "lec": 2, "type": "tf", "q": "Under the LQ model and complete repair, splitting a dose into equal smaller fractions decreases the sum of quadratic dose contributions relative to a single exposure of the same total dose.", "options": ["True", "False"], "answer": 0}, {"id": "002", "lec": 3, "type": "mcq", "q": "An absorbed dose of 1 Gy corresponds to which energy per unit mass?", "options": ["100 J/kg", "1 J/g", "1 C/kg", "1 J/kg"], "answer": 3}, {"id": "010", "lec": 3, "type": "mcq", "q": "For measuring a sharp spatial dose gradient, which detector property is particularly important?", "options": ["Ability to calculate patient TCP directly", "A fixed response independent of calibration", "High spatial resolution with appropriately characterized response", "A large active volume regardless of gradient"], "answer": 2}, {"id": "016", "lec": 3, "type": "mcq", "q": "Which step connects a corrected chamber signal to absorbed dose to water under reference conditions?", "options": ["Application of a suitable calibration coefficient and protocol-specific factors", "Multiplication by the organ tissue-weighting factor alone", "Conversion of every reading directly to roentgen", "Replacing the measured signal with prescribed total dose"], "answer": 0}, {"id": "018", "lec": 3, "type": "mcq", "q": "Which medium appears in the formal definition of photon exposure?", "options": ["Bone", "Air", "Skeletal muscle", "Water"], "answer": 1}, {"id": "027", "lec": 3, "type": "mcq", "q": "An exposure of 0.50 R is equivalent to which SI value?", "options": ["5.16 × 10⁻⁴ C/kg", "0.50 C/kg", "2.58 × 10⁻⁴ C/kg", "1.29 × 10⁻⁴ C/kg"], "answer": 3}, {"id": "030", "lec": 3, "type": "mcq", "q": "Two calibrated dosimeters disagree in a small high-gradient field. Which investigation is most relevant?", "options": ["Apply the calibration factor of one detector to both detectors", "Repeat calibration in reference conditions only, assuming field effects vanish", "Average their values without investigating detector response", "Detector volume averaging, response and measurement geometry"], "answer": 3}, {"id": "042", "lec": 3, "type": "mcq", "q": "A report states that a reading expressed in R is universally equivalent to a specific dose in any tissue. What is missing?", "options": ["The fraction number only", "The color of the detector housing", "The photon spectrum, medium and conditions for the conversion", "The target contour name only"], "answer": 2}, {"id": "080", "lec": 3, "type": "mcq", "q": "What is a key reason for the photon dose buildup effect near a surface?", "options": ["The source activity increases with depth in tissue", "X-ray photons cannot interact until they reach a fixed depth", "Secondary charged-particle production and transport are not initially in equilibrium", "Absorbed dose is defined only below the surface"], "answer": 2}, {"id": "086", "lec": 3, "type": "mcq", "q": "Two quantities measured at a point have identical numerical values in Gy. What must be established before calling them physically equivalent?", "options": ["Only that each refers to the same mass of material", "Only that the two values have equal measurement precision", "Only that both originate from photon irradiation", "Their physical definitions and relevant transport conditions"], "answer": 3}, {"id": "089", "lec": 3, "type": "mcq", "q": "Which interaction mechanism requires a sufficiently high incident photon energy to create an electron–positron pair?", "options": ["Photoelectric absorption", "Pair production", "Compton scattering", "Elastic photon scattering"], "answer": 1}, {"id": "098", "lec": 3, "type": "mcq", "q": "At a point, K = 3.2 Gy and the collision component is 3.0 Gy. If the applicable CPE assumptions hold, which value is most appropriate for dose?", "options": ["Approximately 3.0 Gy", "Exactly 6.2 Gy", "Approximately 0.2 Gy", "Exactly 3.2 Gy regardless of radiative losses"], "answer": 0}, {"id": "101", "lec": 3, "type": "mcq", "q": "At a tissue interface, a beam transfers energy locally but secondary electrons deposit substantial energy elsewhere. Which result is possible?", "options": ["Collision kerma must equal dose because both use Gy", "Charged-particle equilibrium is unaffected by energy crossing the interface", "Dose equals total kerma irrespective of radiative losses", "Local absorbed dose can differ from local collision kerma"], "answer": 3}, {"id": "111", "lec": 3, "type": "mcq", "q": "A survey meter displays an operational dose-equivalent rate in µSv/h. Which action is scientifically appropriate before interpreting tissue absorbed dose?", "options": ["Use the numerical rate directly as Gy/h for all photons", "Identify the quantity, quality, geometry and conversion conditions", "Convert µSv to Sv and treat the result as tissue dose in Gy", "Apply a tissue weighting factor directly to obtain local absorbed dose"], "answer": 1}, {"id": "115", "lec": 3, "type": "mcq", "q": "A calibration coefficient refers to reference conditions for one beam quality. A measurement is made in a different beam quality. What is required before determining dose?", "options": ["Use the original coefficient if the measured charges are equal", "Use a valid beam-quality correction or applicable calibration", "Use only the ratio of nominal photon beam energies", "Use only a temperature-pressure correction for any beam quality"], "answer": 1}, {"id": "118", "lec": 3, "type": "mcq", "q": "An uncharged photon transfers kinetic energy to an electron. Which quantity describes this initial transfer per unit mass?", "options": ["Exposure in all materials", "Kerma", "Clonogenic survival", "Effective dose"], "answer": 1}, {"id": "122", "lec": 3, "type": "mcq", "q": "Which statement correctly identifies a medium for kerma and absorbed dose?", "options": ["Only air can receive absorbed dose", "Dose to water is identical by definition to air kerma", "Kerma is a charge-based quantity defined exclusively for water", "Kerma and absorbed dose refer to a specified material; air kerma specifically refers to air"], "answer": 3}, {"id": "134", "lec": 3, "type": "mcq", "q": "Which correction would specifically address reduced charge collection due to recombination of ions in a chamber?", "options": ["Oxygen enhancement ratio", "Ion recombination correction", "Temperature-pressure correction exclusively", "Tissue-weighting correction"], "answer": 1}, {"id": "145", "lec": 3, "type": "mcq", "q": "Changing the voltage applied across an ion chamber may affect which aspect of its measurement?", "options": ["The CT number of bone", "Collection of ionization-produced charge", "The patient's physical fraction dose by changing prescription", "The half-life of the radiation source"], "answer": 1}, {"id": "146", "lec": 3, "type": "mcq", "q": "Which unit measures absorbed dose in the SI system?", "options": ["C/kg", "Sv", "Gy", "Bq"], "answer": 2}, {"id": "153", "lec": 3, "type": "mcq", "q": "Which statement correctly relates the rad and gray?", "options": ["1 rad = 1 J/kg", "1 rad = 0.1 Gy", "1 rad = 0.01 Gy", "1 rad = 100 Gy"], "answer": 2}, {"id": "177", "lec": 3, "type": "mcq", "q": "If the charge of positive ions generated under defined exposure conditions is +8 nC, what is the absolute one-sign charge?", "options": ["16 nC", "0 nC", "8 nC", "−8 nC"], "answer": 2}, {"id": "178", "lec": 3, "type": "mcq", "q": "Equal energy is imparted to two samples, but the mass of sample B is twice that of sample A. What is D(B)/D(A)?", "options": ["2", "0.5", "4", "1"], "answer": 1}, {"id": "184", "lec": 3, "type": "mcq", "q": "A chamber records equal magnitudes of positive and negative ion charge. How is charge used in the definition of exposure?", "options": ["Convert the positive charge directly into joules", "Use the magnitude of charge of ions of one sign", "Use the net signed charge of both, which is zero", "Add both magnitudes without qualification"], "answer": 1}, {"id": "203", "lec": 3, "type": "mcq", "q": "What determines the relative importance of different photon interaction mechanisms in an absorber?", "options": ["The calibration date alone", "Patient name and treatment date", "Photon energy and absorber composition", "Only the number of treatment fractions"], "answer": 2}, {"id": "204", "lec": 3, "type": "mcq", "q": "Which quantity is expressed in roentgen?", "options": ["Equivalent dose", "Absorbed dose", "Photon exposure", "Source activity"], "answer": 2}, {"id": "215", "lec": 3, "type": "mcq", "q": "Two measurements in the same geometry use the same calibration coefficient; their corrected readings are 15.0 nC and 15.6 nC. What is the relative increase in determined dose from the first to the second?", "options": ["6%", "4%", "104%", "0.4%"], "answer": 1}, {"id": "219", "lec": 3, "type": "mcq", "q": "Which detectors are described as integrating dosimeters used over a wearing or exposure period?", "options": ["MLC and jaws", "TLD and OSL", "Gantry and couch", "CT and MRI"], "answer": 1}, {"id": "238", "lec": 3, "type": "mcq", "q": "A sample receives 0.010 J of incident radiant energy, but only 0.004 J is imparted to its 2 g mass. What is the absorbed dose?", "options": ["0.002 Gy", "5 Gy", "0.5 Gy", "2 Gy"], "answer": 3}, {"id": "239", "lec": 3, "type": "mcq", "q": "Which physical situation supports the approximation D ≈ collision kerma?", "options": ["Charged-particle equilibrium with applicable assumptions", "A small field with major lateral disequilibrium", "Every position in the buildup region regardless of transport", "Strong loss of charged particles across an interface"], "answer": 0}, {"id": "249", "lec": 3, "type": "mcq", "q": "Why can an uncorrected reading from a vented chamber change with air density?", "options": ["Photon dose always equals the chamber gas volume", "The air mass participating in ionization can change", "Pressure changes the nuclear half-life", "The instrument ceases to measure any charge"], "answer": 1}, {"id": "251", "lec": 3, "type": "mcq", "q": "Which statement distinguishes energy imparted from incident radiation energy?", "options": ["Energy imparted accounts for energy transported into and out of the selected volume", "The two quantities differ only in their spelling", "Energy imparted always equals all incident photon energy", "Energy imparted is measured only in coulombs"], "answer": 0}, {"id": "255", "lec": 3, "type": "mcq", "q": "Which quantity incorporates radiation and/or tissue weighting for protection purposes?", "options": ["Air kerma", "Absorbed dose alone", "Equivalent or effective dose, as appropriate", "Exposure"], "answer": 2}, {"id": "258", "lec": 3, "type": "mcq", "q": "Which detector measures charge produced by ionization in a gas-filled cavity?", "options": ["Optical surface camera", "Ionization chamber", "CT reconstruction kernel", "Multileaf collimator"], "answer": 1}, {"id": "282", "lec": 3, "type": "tf", "q": "An integrating personal dosimeter necessarily provides an instantaneous spatial map of the patient's absorbed dose.", "options": ["True", "False"], "answer": 1}, {"id": "283", "lec": 3, "type": "tf", "q": "Absorbed dose in a small region is determined by local energy imparted, not by counting every joule that enters the region.", "options": ["True", "False"], "answer": 0}, {"id": "301", "lec": 3, "type": "tf", "q": "The rad is a legacy unit of absorbed dose.", "options": ["True", "False"], "answer": 0}, {"id": "308", "lec": 3, "type": "tf", "q": "Charged-particle equilibrium is automatically established at all tissue interfaces.", "options": ["True", "False"], "answer": 1}, {"id": "310", "lec": 3, "type": "tf", "q": "A small radiative-loss component of kerma is sufficient, on its own, to guarantee charged-particle equilibrium.", "options": ["True", "False"], "answer": 1}, {"id": "313", "lec": 3, "type": "tf", "q": "One roentgen is exactly one gray in every material.", "options": ["True", "False"], "answer": 1}, {"id": "317", "lec": 3, "type": "tf", "q": "Exposure as formally defined is not a general quantity for electron irradiation of tissue.", "options": ["True", "False"], "answer": 0}, {"id": "330", "lec": 3, "type": "tf", "q": "The SI unit of exposure can be expressed as charge per unit mass.", "options": ["True", "False"], "answer": 0}, {"id": "334", "lec": 3, "type": "tf", "q": "Traceable calibration alone ensures accurate results even when inappropriate detector geometry and correction procedures are used.", "options": ["True", "False"], "answer": 1}, {"id": "344", "lec": 3, "type": "tf", "q": "Temperature-pressure corrections may be required for vented ionization-chamber measurements.", "options": ["True", "False"], "answer": 0}, {"id": "350", "lec": 3, "type": "tf", "q": "A photon can transfer energy to an electron that deposits energy outside the selected scoring volume.", "options": ["True", "False"], "answer": 0}, {"id": "356", "lec": 3, "type": "tf", "q": "Kerma refers to the initial energy transferred by charged particles to uncharged radiation.", "options": ["True", "False"], "answer": 1}, {"id": "007", "lec": 4, "type": "mcq", "q": "What is the principal function of histone proteins in the nucleus?", "options": ["Generating most cellular ATP", "Packaging and organizing DNA within chromatin", "Transporting photons across the plasma membrane", "Collecting air ionization charge"], "answer": 1}, {"id": "013", "lec": 4, "type": "mcq", "q": "Why is p53 activation not sufficient evidence that a cell has undergone apoptosis?", "options": ["p53 acts only after the cell has disappeared", "p53 can also promote repair-associated arrest or durable growth arrest", "p53 prevents all responses to DNA damage", "p53 is an absorbed-dose detector"], "answer": 1}, {"id": "017", "lec": 4, "type": "mcq", "q": "A nonirradiated cell displays stress markers after receiving signals from irradiated neighbors. Which phenomenon is illustrated?", "options": ["Repopulation of the radiation source", "Exposure of the cell to a primary particle by definition", "Radiation-induced bystander effect", "Reference dosimetry"], "answer": 2}, {"id": "026", "lec": 4, "type": "mcq", "q": "Which intercellular structures are tiny membrane-enclosed packages released from cells?", "options": ["Extracellular vesicles", "Caspases", "Double-strand breaks", "Histones"], "answer": 0}, {"id": "045", "lec": 4, "type": "mcq", "q": "Which structure provides direct channels for signals between neighboring cells?", "options": ["Chromatin fibers", "Mitochondrial cristae", "The nuclear genome alone", "Gap junctions"], "answer": 3}, {"id": "046", "lec": 4, "type": "mcq", "q": "Following severe cellular stress, which mitochondrial event can contribute to caspase activation?", "options": ["Increased histone binding alone", "Complete restoration of oxidative phosphorylation in all cells", "Release of cytochrome c", "Closure of every membrane receptor"], "answer": 2}, {"id": "049", "lec": 4, "type": "mcq", "q": "A membrane receptor is oxidatively altered after irradiation. Which cellular consequence is directly plausible?", "options": ["Elimination of every mitochondrial response", "Altered transmission of extracellular signals into the cell", "Conversion of the signal into a radiation calibration coefficient", "Guaranteed cessation of all DNA replication permanently"], "answer": 1}, {"id": "069", "lec": 4, "type": "mcq", "q": "Chromosome abnormalities develop in descendants of cells that survived an earlier exposure. Which phenomenon is consistent with this observation?", "options": ["A purely physical dose measurement", "Complete elimination of genetic variation", "Immediate disappearance of all irradiated cells", "Radiation-associated genomic instability"], "answer": 3}, {"id": "079", "lec": 4, "type": "mcq", "q": "How can injury to membrane lipids and proteins affect cellular function?", "options": ["By changing permeability and receptor-mediated signaling", "By replacing all nuclear DNA with lipids", "By changing the physical half-life of a radionuclide", "By excluding every possible stress response"], "answer": 0}, {"id": "088", "lec": 4, "type": "mcq", "q": "An experiment identifies stress signals in cells shielded from direct irradiation. What should be controlled to support a bystander interpretation?", "options": ["The direct-cell dose alone, without a shielded control group", "Only the irradiated culture’s cell-cycle distribution", "Unintended direct irradiation and other sources of stress", "Only the timing of the stress-marker measurement"], "answer": 2}, {"id": "090", "lec": 4, "type": "mcq", "q": "A transient stress signal is observed in nearby unirradiated cells; chromosomal changes are later detected in descendants of previously irradiated survivors. Which distinction is appropriate?", "options": ["The observations are consistent with bystander response and delayed genomic instability, respectively", "The second observation excludes any persistent genetic response to irradiation", "Both findings are sufficient to establish invasive cancer", "Both observations prove direct irradiation of every responder"], "answer": 0}, {"id": "100", "lec": 4, "type": "mcq", "q": "Why does detecting micronuclei in descendants of surviving irradiated cells not prove malignant transformation?", "options": ["Genomic instability does not establish the other changes required for cancer", "A delayed alteration must be unrelated to the original exposure", "Any chromosome change is sufficient to establish invasive cancer", "Micronuclei indicate an absence of heritable chromosomal alterations"], "answer": 0}, {"id": "113", "lec": 4, "type": "mcq", "q": "Which checkpoint operates before DNA replication begins?", "options": ["Extracellular signaling checkpoint", "G2/M", "Post-mitotic checkpoint only", "G1/S"], "answer": 3}, {"id": "114", "lec": 4, "type": "mcq", "q": "Which experiment would specifically examine communication via soluble signals from irradiated to unirradiated cells?", "options": ["Compare two cell cultures without exchanging signals or medium", "Transfer conditioned medium with appropriate controls", "Irradiate both cultures directly to the same dose", "Measure chamber output without any cells"], "answer": 1}, {"id": "119", "lec": 4, "type": "mcq", "q": "Which signaling protein is commonly activated in response to DNA double-strand breaks?", "options": ["Cytochrome c as the primary DNA-break sensor", "ATM", "ATR exclusively during normal mitosis", "ATP"], "answer": 1}, {"id": "137", "lec": 4, "type": "mcq", "q": "Two tumor regions receive comparable calculated dose but one shows poorer response. Which explanation is most consistent with the lecture?", "options": ["Differences in oxygen supply, repair, genotype or proliferation", "All intratumoral variation must reflect dose-calculation error", "Equal dose is sufficient to establish equal surviving fractions", "Only the mean tumor dose can explain regional biological differences"], "answer": 0}, {"id": "159", "lec": 4, "type": "mcq", "q": "Which signaling pathway is particularly associated with stressed DNA replication?", "options": ["Lipid synthesis only", "Gap-junction closure as the sole mechanism", "ATR-related signaling", "Cobalt nuclear decay"], "answer": 2}, {"id": "160", "lec": 4, "type": "mcq", "q": "A cell with impaired checkpoint signaling enters division despite persistent DNA injury. Which consequence is most plausible?", "options": ["Reduced likelihood of transmitting unrepaired damage to daughter cells", "Propagation of damage or abnormal chromosomal segregation", "Improved repair fidelity due to earlier entry into mitosis", "Automatic activation of stable growth arrest before division"], "answer": 1}, {"id": "170", "lec": 4, "type": "mcq", "q": "How can chromatin organization influence the response to DNA damage?", "options": ["It can regulate access to damaged DNA and repair-associated processes", "It substitutes for all DNA repair pathways", "It prevents every DNA lesion from forming", "It determines photon beam energy outside the patient"], "answer": 0}, {"id": "171", "lec": 4, "type": "mcq", "q": "Which checkpoint evaluates cellular conditions before entry into mitosis?", "options": ["G2/M", "The extracellular oxygen gradient", "The time after cytokinesis only", "G1/S only"], "answer": 0}, {"id": "173", "lec": 4, "type": "mcq", "q": "Which organelle is a major source of cellular ATP and participates in stress responses?", "options": ["Mitochondrion", "Plasma membrane only", "Extracellular matrix", "Nucleus only"], "answer": 0}, {"id": "174", "lec": 4, "type": "mcq", "q": "A cell displays activated p53 but no detectable cytochrome c release. What is the most justified conclusion?", "options": ["The absence of cytochrome c release excludes any DDR signaling", "Stress signaling is present; mitochondrial apoptosis is not established", "p53 activation establishes irreversible senescence in all cells", "p53 activation alone establishes completed mitochondrial apoptosis"], "answer": 1}, {"id": "180", "lec": 4, "type": "mcq", "q": "Which ordering is consistent with the simplified mitochondrial apoptotic pathway?", "options": ["Cell division → cytochrome c retention → apoptotic dismantling", "Chromatin repair → ATP production → BAX/BAK inhibition", "Caspase activation → cytochrome c release → BAX/BAK activation", "BAX/BAK activation → cytochrome c release → caspase activation"], "answer": 3}, {"id": "199", "lec": 4, "type": "mcq", "q": "What molecular components form chromatin?", "options": ["Extracellular vesicles alone", "Membrane lipids and ATP", "Ribosomes and plasma membrane", "DNA and associated proteins"], "answer": 3}, {"id": "207", "lec": 4, "type": "mcq", "q": "Which protein group executes key downstream steps of regulated apoptotic dismantling?", "options": ["Histones", "Ribosomal proteins", "Membrane transporters", "Caspases"], "answer": 3}, {"id": "213", "lec": 4, "type": "mcq", "q": "What does DDR stand for in the context of irradiation?", "options": ["Dose distribution ratio", "DNA damage response", "Direct decay rate", "Dynamic dose reconstruction"], "answer": 1}, {"id": "214", "lec": 4, "type": "mcq", "q": "Why can mitochondrial membrane damage influence more than cellular energy availability?", "options": ["Mitochondria also participate in stress and apoptosis signaling", "Mitochondria are only passive structural elements", "Mitochondrial damage directly establishes the absorbed radiation dose", "Mitochondrial alteration automatically repairs nuclear DNA"], "answer": 0}, {"id": "222", "lec": 4, "type": "mcq", "q": "Which mechanism allows signaling without direct cell-to-cell membrane contact?", "options": ["Only a gap junction bridging adjacent cells", "Soluble factors released into surrounding fluid", "Only direct energy deposition in nuclear DNA", "Radioactive source shielding"], "answer": 1}, {"id": "227", "lec": 4, "type": "mcq", "q": "Two cell lines have dissimilar radiosensitivity despite equal oxygenation and dose. Which comparison is most informative?", "options": ["The definition of the gray in each culture", "The physical dose unit used by the instrument only", "The external beam source location alone", "Repair competence, genotype and cell-cycle or proliferative state"], "answer": 3}, {"id": "228", "lec": 4, "type": "mcq", "q": "Radiation-induced oxidation of membrane lipids is termed what?", "options": ["Lipid peroxidation", "Clonal expansion", "Chromatin assembly", "DNA replication"], "answer": 0}, {"id": "231", "lec": 4, "type": "mcq", "q": "A p53-dependent arrest is followed by recovery of colony-forming ability. Which interpretation is most consistent?", "options": ["The arrest establishes permanent senescence of every cell", "Survival proves that no DNA damage response occurred", "Activation of p53 had necessarily committed the cells to apoptosis", "The arrest was compatible with repair and resumed reproductive survival"], "answer": 3}, {"id": "256", "lec": 4, "type": "mcq", "q": "Why may a damaged cell temporarily arrest its cell cycle rather than continue dividing?", "options": ["Arrest immediately proves malignant transformation", "Arrest necessarily entails complete cellular death", "Arrest prevents the physical interaction that already occurred", "Arrest can provide time for damage assessment and repair"], "answer": 3}, {"id": "260", "lec": 4, "type": "mcq", "q": "Which observation would most directly support a replication-stress response rather than a simple statement of mitochondrial injury?", "options": ["ATR-associated signaling during DNA synthesis", "A reduction in ATP production alone", "Loss of membrane lipid integrity", "Cytochrome c release into the cytoplasm"], "answer": 0}, {"id": "269", "lec": 4, "type": "tf", "q": "Mitochondria only produce ATP and have no involvement in cellular death signaling.", "options": ["True", "False"], "answer": 1}, {"id": "274", "lec": 4, "type": "tf", "q": "Hydrogen peroxide is included among reactive oxygen species.", "options": ["True", "False"], "answer": 0}, {"id": "275", "lec": 4, "type": "tf", "q": "Apoptotic signaling can involve mitochondrial release of cytochrome c, but is not the inevitable outcome of every irradiated cell.", "options": ["True", "False"], "answer": 0}, {"id": "281", "lec": 4, "type": "tf", "q": "Checkpoint activation can delay progression through the cell cycle after DNA damage.", "options": ["True", "False"], "answer": 0}, {"id": "284", "lec": 4, "type": "tf", "q": "Persistent genetic changes in descendants of irradiated survivors are sufficient by themselves to demonstrate that an intercellular bystander signal caused those changes.", "options": ["True", "False"], "answer": 1}, {"id": "293", "lec": 4, "type": "tf", "q": "Chromatin is a structure formed exclusively from DNA, without associated proteins.", "options": ["True", "False"], "answer": 1}, {"id": "306", "lec": 4, "type": "tf", "q": "Cytochrome c release may occur downstream of BAX/BAK activation in mitochondrial apoptosis.", "options": ["True", "False"], "answer": 0}, {"id": "323", "lec": 4, "type": "tf", "q": "Every activated cell-cycle checkpoint requires the cell to undergo immediate permanent growth arrest.", "options": ["True", "False"], "answer": 1}, {"id": "325", "lec": 4, "type": "tf", "q": "ATM and ATR are described as identical signals responding exclusively to the same DNA lesion.", "options": ["True", "False"], "answer": 1}, {"id": "343", "lec": 4, "type": "tf", "q": "Genomic instability can appear in later generations without showing that all surviving cells become malignant.", "options": ["True", "False"], "answer": 0}, {"id": "348", "lec": 4, "type": "tf", "q": "DNA is an important radiation target, but radiation may also affect other cellular structures.", "options": ["True", "False"], "answer": 0}, {"id": "352", "lec": 4, "type": "tf", "q": "The bystander effect is fully established as the dominant mechanism of every clinical radiation response.", "options": ["True", "False"], "answer": 1}, {"id": "001", "lec": 5, "type": "mcq", "q": "Which general comparison is usually expected for oxygen dependence when moving from low-LET to high-LET irradiation?", "options": ["OER must equal absorbed dose", "The oxygen effect is generally less pronounced for high LET", "High-LET radiation requires complete oxygenation to initiate ionization", "OER must increase to infinity for high LET"], "answer": 1}, {"id": "020", "lec": 5, "type": "mcq", "q": "An OER of 2.5 is reported for a defined endpoint. What does it mean?", "options": ["The hypoxic cells absorb 2.5 times the incident energy in every beam", "The hypoxic dose required for that endpoint is 2.5 times the oxygenated dose", "The oxygenated dose is 2.5 times the hypoxic dose", "The oxygen level is 2.5% by definition"], "answer": 1}, {"id": "037", "lec": 5, "type": "mcq", "q": "Two areas of a tumor share a common origin but differ in oxygenation and genetic alterations. Why is a single radiosensitivity value an incomplete description?", "options": ["Oxygen variation changes the measured total prescribed dose automatically", "All subclones respond identically if they share an origin", "Genetic and microenvironmental heterogeneity can generate different responses within one tumor", "Only the physical size of the tumor influences radiosensitivity"], "answer": 2}, {"id": "040", "lec": 5, "type": "mcq", "q": "Two laboratories determine different OER values for the same radiation quality. Which difference could reasonably account for this observation?", "options": ["Different oxygen tensions or biological endpoints", "An identical biological endpoint and identical oxygen levels alone", "The same matched survival levels under the same experimental conditions", "A difference in dose units after appropriate conversion"], "answer": 0}, {"id": "047", "lec": 5, "type": "mcq", "q": "After irradiation, a cell repairs an oxidative DNA lesion accurately. Which conclusion follows?", "options": ["Accurate repair proves the radiation did not deposit energy", "The cell necessarily undergoes metastasis", "The cell inevitably becomes malignant", "That lesion need not become a persistent mutation"], "answer": 3}, {"id": "051", "lec": 5, "type": "mcq", "q": "What distinguishes a stable mutation from a transient DNA lesion?", "options": ["A mutation is a persistent genetic alteration", "A lesion necessarily produces cancer", "A mutation is always accurately repaired before replication", "A mutation occurs only outside the cell"], "answer": 0}, {"id": "052", "lec": 5, "type": "mcq", "q": "A cell acquires a heritable alteration that supports proliferation but retains other restraints and normal tissue boundaries. Which conclusion is defensible?", "options": ["Metastatic cancer is already proven", "The cell cannot acquire additional changes", "A single activated pathway necessarily confers every hallmark", "A potentially selected alteration is present; malignancy is not established"], "answer": 3}, {"id": "061", "lec": 5, "type": "mcq", "q": "Why can abnormal tumor vascular architecture contribute to photon radioresistance?", "options": ["Uneven perfusion can create poorly oxygenated regions", "Poor perfusion necessarily produces high LET", "Vascular architecture determines the machine's monitor units", "Blood vessels directly prevent all energy deposition"], "answer": 0}, {"id": "062", "lec": 5, "type": "mcq", "q": "Which hallmark concerns the ability of a tumor to avoid elimination by host defense mechanisms?", "options": ["Immune evasion", "Invasion", "Angiogenesis", "Replicative immortality"], "answer": 0}, {"id": "082", "lec": 5, "type": "mcq", "q": "An activating alteration in RAS provides persistent growth signaling. Which mechanism is illustrated?", "options": ["Loss of an extracellular vesicle", "Loss of a DNA-repair substrate only", "Oxygen fixation of DNA radicals", "Oncogene activation"], "answer": 3}, {"id": "095", "lec": 5, "type": "mcq", "q": "An endpoint requires 2 Gy in oxygenated cells and an OER of 2.8 is reported. What is the corresponding hypoxic dose?", "options": ["4.8 Gy", "0.71 Gy", "2.8 Gy", "5.6 Gy"], "answer": 3}, {"id": "099", "lec": 5, "type": "mcq", "q": "Which observation best distinguishes metastatic spread from local clonal expansion?", "options": ["Tumor cells show sustained growth signaling", "The primary lesion contains different subclones", "An altered cell population enlarges only at the original site", "Tumor cells establish lesions distant from the original site"], "answer": 3}, {"id": "131", "lec": 5, "type": "mcq", "q": "A heritable cellular alteration is acquired at an early stage of carcinogenesis. What is this stage generally called?", "options": ["Reoxygenation", "Repopulation during treatment", "Metastasis", "Initiation"], "answer": 3}, {"id": "142", "lec": 5, "type": "mcq", "q": "Which gene class normally imposes restraints on cellular growth and proliferation?", "options": ["Genes encoding only oxygen carriers", "Genes responsible exclusively for ATP synthesis", "Activated oncogenes", "Tumor suppressor genes"], "answer": 3}, {"id": "144", "lec": 5, "type": "mcq", "q": "Which component can be present in the tumor microenvironment in addition to malignant cells?", "options": ["Only radioactive isotopes", "Only clonogenic tumor cells", "Only photons", "Fibroblasts and immune cells"], "answer": 3}, {"id": "148", "lec": 5, "type": "mcq", "q": "Why may an oxygen-based sensitization strategy be less effective than predicted from a homogeneous hypoxic culture?", "options": ["An increase in oxygen fixation makes every tumor cell respond identically", "Equal oxygenation necessarily removes resistance related to DNA repair", "The OER measured in culture completely specifies all clinical outcomes", "Different regions and subclones can have variable oxygen dependence and other resistance mechanisms"], "answer": 3}, {"id": "158", "lec": 5, "type": "mcq", "q": "Which combination could cooperate in tumor evolution by enhancing growth and removing damage-control restraints?", "options": ["Activating an oncogene and losing tumor-suppressor function", "Increasing repair fidelity and removing all selective advantage", "Eliminating all proliferation and restoring normal apoptosis", "Restoring normal cell-cycle control and repairing all lesions accurately"], "answer": 0}, {"id": "166", "lec": 5, "type": "mcq", "q": "Why is carcinogenesis described as a multistep process?", "options": ["All tumors require identical gene alterations in a fixed order", "Progression does not involve selection of cellular populations", "Cooperating alterations and selection can accumulate over time", "A single heritable alteration necessarily produces invasive disease"], "answer": 2}, {"id": "176", "lec": 5, "type": "mcq", "q": "Which process is a nonradiation source of reactive oxygen species in tissues?", "options": ["Gantry rotation", "Cellular metabolism", "CT image registration", "Monitor chamber calibration"], "answer": 1}, {"id": "185", "lec": 5, "type": "mcq", "q": "Which gene is given as an example of a tumor suppressor?", "options": ["A gene encoding an activated oncogene only", "EGFR", "TP53", "RAS"], "answer": 2}, {"id": "194", "lec": 5, "type": "mcq", "q": "Which effect would be expected if a growth-promoting receptor pathway is persistently activated by an oncogenic alteration?", "options": ["Improved fidelity of every repair event", "Restored restraints on all proliferation", "Increased proliferative signaling", "Complete suppression of angiogenesis"], "answer": 2}, {"id": "201", "lec": 5, "type": "mcq", "q": "A previously hypoxic region becomes oxygenated during fractionation, yet its response remains poor. What is the best interpretation?", "options": ["A physical dose cannot have been delivered to that region", "Hypoxia is the only possible explanation of tumor resistance", "Reoxygenation proves that all resistance has disappeared", "Other mechanisms, including repair and resistant subclones, may still limit response"], "answer": 3}, {"id": "202", "lec": 5, "type": "mcq", "q": "The formation of new blood vessels that support tumor growth is termed what?", "options": ["Angiogenesis", "Recombination", "Lipid peroxidation", "Senescence"], "answer": 0}, {"id": "205", "lec": 5, "type": "mcq", "q": "A tumor subpopulation becomes resistant to programmed cellular death. Which cancer hallmark does this exemplify?", "options": ["Resistance to cell death", "Loss of replicative potential", "Accurate removal of all DNA lesions", "Reduction in angiogenesis"], "answer": 0}, {"id": "211", "lec": 5, "type": "mcq", "q": "Which term denotes expansion of altered cells that possess a selective advantage?", "options": ["Charged-particle equilibrium", "Radiolysis", "Reoxygenation alone", "Clonal expansion"], "answer": 3}, {"id": "216", "lec": 5, "type": "mcq", "q": "A defect in BRCA-associated repair pathways can contribute to cancer primarily through which mechanism?", "options": ["Guaranteed suppression of cellular proliferation", "Increased genomic instability", "Conversion of all ROS into oxygen", "Absolute protection from DNA damage"], "answer": 1}, {"id": "230", "lec": 5, "type": "mcq", "q": "After treatment, the proportion of a previously rare resistant subclone increases. Which explanation is most plausible?", "options": ["All tumor subclones survived in unchanged proportions", "Treatment selected for relatively resistant surviving cells", "The tumor became biologically uniform before treatment began", "Selection favors the most radiosensitive cells during irradiation"], "answer": 1}, {"id": "242", "lec": 5, "type": "mcq", "q": "Which condition can worsen oxygen availability in a metabolically active tumor region?", "options": ["Oxygen demand exceeds delivery through the available blood supply", "Oxygen delivery consistently exceeds cellular demand", "Perfusion becomes more uniform with adequate oxygen supply", "The tissue is exposed to a lower dose per fraction only"], "answer": 0}, {"id": "243", "lec": 5, "type": "mcq", "q": "Which reactive oxygen species is not itself a free radical?", "options": ["Hydroxyl radical (•OH)", "Hydrogen peroxide (H₂O₂)", "None of these", "Superoxide radical (O₂•⁻)"], "answer": 1}, {"id": "245", "lec": 5, "type": "mcq", "q": "Why may fibroblasts and extracellular matrix influence tumor response?", "options": ["They replace all tumor-specific genetic factors", "They define the nominal photon beam quality", "They help shape the local physical and signaling environment", "They prevent all interaction between malignant cells and vessels"], "answer": 2}, {"id": "250", "lec": 5, "type": "mcq", "q": "A treatment-resistant surviving population exhibits new mutations after therapy. Which conclusion avoids confusing selection with radiation-induced mutation?", "options": ["The population was necessarily homogeneous before therapy", "Every mutation detected after treatment must have been produced by that treatment", "Resistance excludes the possibility of selection acting on a rare subclone", "Selection of pre-existing variants and acquisition of new alterations are possible and require distinct evidence"], "answer": 3}, {"id": "259", "lec": 5, "type": "mcq", "q": "Why can senescence prevent an injured cell from contributing to clonal expansion?", "options": ["The cell necessarily acquires an activating mutation during arrest", "Senescence establishes continued rapid proliferation", "The cell enters persistent growth arrest even if it remains metabolically active", "Senescence is an increase in oxygen supply alone"], "answer": 2}, {"id": "261", "lec": 5, "type": "tf", "q": "Every oxidative DNA lesion inevitably becomes a permanent mutation.", "options": ["True", "False"], "answer": 1}, {"id": "264", "lec": 5, "type": "tf", "q": "An increase in oxygenation may alter response between fractions even when their physical doses are unchanged.", "options": ["True", "False"], "answer": 0}, {"id": "266", "lec": 5, "type": "tf", "q": "The tumor microenvironment consists exclusively of malignant cells.", "options": ["True", "False"], "answer": 1}, {"id": "267", "lec": 5, "type": "tf", "q": "Cell populations that evade death may be selected during tumor evolution.", "options": ["True", "False"], "answer": 0}, {"id": "280", "lec": 5, "type": "tf", "q": "An OER obtained at one biological endpoint must be identical at every other endpoint for the same cell and beam quality.", "options": ["True", "False"], "answer": 1}, {"id": "289", "lec": 5, "type": "tf", "q": "Angiogenesis refers to a tumor cell altering its metabolic pathways rather than forming new blood vessels.", "options": ["True", "False"], "answer": 1}, {"id": "296", "lec": 5, "type": "tf", "q": "Loss of tumor-suppressor function can remove restraints on cell growth.", "options": ["True", "False"], "answer": 0}, {"id": "314", "lec": 5, "type": "tf", "q": "Activating alterations in oncogenes may enhance cellular growth signaling.", "options": ["True", "False"], "answer": 0}, {"id": "326", "lec": 5, "type": "tf", "q": "Treatment selection pressure cannot alter the relative abundance of tumor subpopulations.", "options": ["True", "False"], "answer": 1}, {"id": "336", "lec": 5, "type": "tf", "q": "Reactive oxygen species may arise from normal metabolism as well as radiation chemistry.", "options": ["True", "False"], "answer": 0}, {"id": "339", "lec": 5, "type": "tf", "q": "The multistep model requires every real tumor to evolve through an identical unbranched sequence.", "options": ["True", "False"], "answer": 1}, {"id": "346", "lec": 5, "type": "tf", "q": "Hypoxia abolishes all radiation-induced physical and chemical effects.", "options": ["True", "False"], "answer": 1}, {"id": "006", "lec": 6, "type": "mcq", "q": "What biological concern arises when a fractionated course is prolonged unnecessarily?", "options": ["The physical meaning of the gray changes", "The total number of prescribed fractions automatically decreases", "Repopulation of surviving tumor clonogens may reduce effectiveness", "All tumor cells necessarily become more sensitive with time"], "answer": 2}, {"id": "033", "lec": 6, "type": "mcq", "q": "Which imaging dataset normally provides the geometric and material basis for external-beam dose calculation in the taught workflow?", "options": ["A clonogenic survival plot", "Radiation source activity record alone", "Simulation CT", "Photograph of the treatment machine"], "answer": 2}, {"id": "044", "lec": 6, "type": "mcq", "q": "A larger PTV margin improves nominal coverage of setup shifts but increases irradiation of an adjacent OAR. Which information is most relevant to reevaluating the margin?", "options": ["Only the source calibration date", "Only the number of available treatment techniques", "Measured residual uncertainties, motion and the clinical dose trade-off", "The α/β ratio without any geometric information"], "answer": 2}, {"id": "048", "lec": 6, "type": "mcq", "q": "Which distinction applies to treatment intent and the physical radiation modality?", "options": ["Intent and modality are interchangeable labels", "Intent is measured in gray; modality is measured in becquerel", "Intent describes the clinical goal; modality describes how radiation is delivered", "Intent identifies the source energy only; modality identifies tumor grade"], "answer": 2}, {"id": "057", "lec": 6, "type": "mcq", "q": "A target has a small but substantial cold spot despite an acceptable mean dose. Why may TCP be affected?", "options": ["Clonogenic cells in underdosed regions may survive", "Cold spots necessarily increase cell killing", "TCP depends only on mean dose under all models", "The volume of the tumor is always irrelevant"], "answer": 0}, {"id": "060", "lec": 6, "type": "mcq", "q": "What feature would be desirable when comparing two plans that meet all other clinical and delivery requirements?", "options": ["A greater number of monitor units regardless of benefit", "Comparable target control with reduced estimated normal-tissue harm", "Lower target coverage without a clinical reason", "Higher normal-tissue complication probability at equal control"], "answer": 1}, {"id": "063", "lec": 6, "type": "mcq", "q": "Which term describes the average calculated dose over a specified structure?", "options": ["V20Gy", "Near-maximum dose", "Number of fractions", "Mean dose"], "answer": 3}, {"id": "065", "lec": 6, "type": "mcq", "q": "Plan A and plan B have equal target coverage, but A yields higher predicted NTCP for a relevant OAR endpoint. Which statement is best supported if all other factors are comparable?", "options": ["TCP necessarily decreases in B because OAR dose is lower", "B may provide a more favorable therapeutic balance", "A has superior therapeutic balance solely because NTCP is higher", "Both plans must produce identical normal-tissue response"], "answer": 1}, {"id": "072", "lec": 6, "type": "mcq", "q": "Which change could improve modeled tumor control without increasing mean target dose?", "options": ["Reduction of a clinically important underdosed subregion", "A change of calculation unit alone", "Reduction in minimum target dose with unchanged mean", "Redistribution of dose from the cold spot into an already hot region"], "answer": 0}, {"id": "078", "lec": 6, "type": "mcq", "q": "Which treatment intent is primarily directed at relief of pain or bleeding?", "options": ["Diagnostic", "Curative by definition", "Adjuvant", "Palliative"], "answer": 3}, {"id": "081", "lec": 6, "type": "mcq", "q": "A proposed plan exceeds a relevant normal-tissue limit while the target coverage is acceptable. Which principle guides revision?", "options": ["Seek an acceptable balance between target control and normal-tissue injury", "Maximize target dose regardless of normal tissue", "Evaluate total prescribed dose only", "Replace all OAR constraints with monitor-unit limits"], "answer": 0}, {"id": "087", "lec": 6, "type": "mcq", "q": "On-treatment imaging shows internal variation that cannot be corrected adequately by a rigid couch shift. Which course of action best reflects the planning principle?", "options": ["Apply a rigid shift to the bony match regardless of target position", "Use the same plan without review if the initial DVH was satisfactory", "Review anatomy and follow applicable verification or adaptation protocol", "Match only the external immobilization device and proceed"], "answer": 2}, {"id": "094", "lec": 6, "type": "mcq", "q": "Which approach principally shapes mostly static external-beam fields to the target?", "options": ["Systemic radionuclide therapy", "3DCRT", "HDR brachytherapy", "Optical surface monitoring"], "answer": 1}, {"id": "097", "lec": 6, "type": "mcq", "q": "An internal organ changes position with respiration, while setup is otherwise reproducible. Which concept addresses internal variation?", "options": ["A change in the radionuclide half-life", "ITV when an internal-motion allowance is appropriate", "GTV defined by setup uncertainty alone", "A lower measured air kerma"], "answer": 1}, {"id": "103", "lec": 6, "type": "mcq", "q": "Which item should be included in a complete radiation prescription?", "options": ["Total dose, fractionation and clinical target/coverage criteria", "Only the patient name", "Only the beam energy", "Only the number of MLC leaves"], "answer": 0}, {"id": "120", "lec": 6, "type": "mcq", "q": "Why should an NTCP estimate specify the organ and complication being predicted?", "options": ["Normal tissues and endpoints have different dose-volume response characteristics", "NTCP is an instrument calibration factor", "Tissue injury is defined solely by the target dose", "NTCP represents a universal probability for all organs combined"], "answer": 0}, {"id": "121", "lec": 6, "type": "mcq", "q": "Which radiobiological process may increase the number of viable tumor clonogens during a course?", "options": ["Reoxygenation by itself", "Repopulation", "Redistribution into sensitive phases exclusively", "Repair of normal tissue only"], "answer": 1}, {"id": "123", "lec": 6, "type": "mcq", "q": "Which statement about a course delivered in a few large fractions is appropriate?", "options": ["Larger fractions eliminate the need for accurate delivery", "Fraction size changes modeled response and normal-tissue considerations", "The schedule cannot be compared using a stated biological model", "Equal physical total dose ensures equal normal-tissue injury"], "answer": 1}, {"id": "130", "lec": 6, "type": "mcq", "q": "Why is the numerical prescription dose not a complete description of the calculated dose distribution?", "options": ["Dose distributions are independent of beam parameters", "The total dose fixes every patient's OAR dose independently of anatomy", "Different voxels may receive different doses depending on plan geometry and calculation", "A prescription explicitly specifies dose to all voxels individually"], "answer": 2}, {"id": "140", "lec": 6, "type": "mcq", "q": "Plan A has an estimated TCP of 0.83 and NTCP of 0.07; plan B has TCP 0.88 and NTCP 0.24 for the same endpoint. What is the most rigorous interpretation?", "options": ["Adding TCP and NTCP proves absolute outcome for the patient", "B trades greater modeled control for greater modeled toxicity; clinical priorities and model assumptions matter", "B is automatically superior because TCP is higher", "A is always superior for every clinical objective"], "answer": 1}, {"id": "143", "lec": 6, "type": "mcq", "q": "Which volume explicitly incorporates relevant internal motion or variation when used?", "options": ["ITV", "The prescribed dose in Gy", "GTV", "OAR"], "answer": 0}, {"id": "168", "lec": 6, "type": "mcq", "q": "A planner adjusts beam angles, shapes and fluence to meet prescription goals. Which activity does this represent?", "options": ["Post-treatment tumor-response assessment", "Treatment planning and optimization", "Source acceptance testing only", "On-treatment image registration only"], "answer": 1}, {"id": "188", "lec": 6, "type": "mcq", "q": "A lung DVH is evaluated against constraints derived for a different fractionation scheme. What is the principal concern?", "options": ["The two fractionation schemes must have identical biological responses", "A volume percentage is universally equivalent to an absorbed dose", "The DVH cannot be plotted for a fractionated course", "Dose-volume limits are context-and fractionation-dependent"], "answer": 3}, {"id": "196", "lec": 6, "type": "mcq", "q": "What does an OAR represent in planning?", "options": ["A monitor chamber reading", "The visible tumor by definition", "The biological effective dose of the target", "Normal tissue whose radiation sensitivity may influence the plan"], "answer": 3}, {"id": "220", "lec": 6, "type": "mcq", "q": "Radiation given after surgery to reduce the risk of local recurrence is generally described as what?", "options": ["Adjuvant treatment", "Palliation by definition", "Diagnostic imaging", "Commissioning"], "answer": 0}, {"id": "221", "lec": 6, "type": "mcq", "q": "For a breast case, DIBH improves heart separation on the simulation CT but the breath-hold position is poorly reproducible. Which conclusion is appropriate?", "options": ["Dosimetric benefit must be supported by reproducibility and verification", "A larger prescribed dose necessarily corrects breath-hold variation", "The simulation benefit is sufficient to establish daily accuracy", "Improve conformity alone without assessing daily geometry"], "answer": 0}, {"id": "223", "lec": 6, "type": "mcq", "q": "Two plans have similar target and OAR DVHs, but one produces a high-dose region adjacent to a sensitive substructure. Which assessment is essential?", "options": ["Compare whole-organ mean doses without spatial evaluation", "Use the plan with the greater OAR volume regardless of spatial dose", "Compare only the target D95 and conformity index", "Review spatial isodoses and relevant substructure constraints"], "answer": 3}, {"id": "226", "lec": 6, "type": "mcq", "q": "Which interpretation of a low modeled NTCP is correct?", "options": ["It proves the calculated target dose is accurate", "It estimates lower risk of a specified complication using a particular model, not absence of risk", "It guarantees zero toxicity for each patient", "It measures the dose to every voxel directly"], "answer": 1}, {"id": "229", "lec": 6, "type": "mcq", "q": "An optimized plan meets all numerical objectives, but independent review identifies an MLC delivery discrepancy. What does this demonstrate?", "options": ["Achieving dose objectives validates the physical leaf trajectory", "Patient-specific QA is redundant when the objective function is low", "Optimization success does not guarantee delivery accuracy", "MLC errors can affect dose only when optimization fails"], "answer": 2}, {"id": "232", "lec": 6, "type": "mcq", "q": "A more highly modulated plan meets stricter dose objectives than a static conformal plan. Which additional consideration is required?", "options": ["Whether it changes the patient's histology", "Whether modulation eliminates QA", "Whether the prescription no longer needs a physician", "Whether its complexity remains accurately deliverable and verifiable"], "answer": 3}, {"id": "233", "lec": 6, "type": "mcq", "q": "Why can internal anatomy differ after successful reproduction of external immobilization?", "options": ["The immobilization device changes DNA repair", "The PTV is always an exact representation of the current gross tumor", "Organ filling and physiological motion can shift internal structures", "External position guarantees every internal contour"], "answer": 2}, {"id": "247", "lec": 6, "type": "mcq", "q": "Daily imaging matches the planned anatomy but a review identifies an inappropriate target delineation in the reference plan. Why is the image match insufficient?", "options": ["Setup verification aligns to the reference; it cannot correct an erroneous treatment target by itself", "Correct registration proves the physician's contour decision is correct", "Image guidance independently establishes the clinical target extent", "Accurate geometric alignment eliminates contouring uncertainty"], "answer": 0}, {"id": "268", "lec": 6, "type": "tf", "q": "Two plans with the same estimated TCP must be considered clinically equivalent even when their OAR dose distributions and verification requirements differ.", "options": ["True", "False"], "answer": 1}, {"id": "295", "lec": 6, "type": "tf", "q": "Radiotherapy uses ionizing radiation to treat malignant and selected benign conditions.", "options": ["True", "False"], "answer": 0}, {"id": "297", "lec": 6, "type": "tf", "q": "Successful patient-specific QA guarantees correct patient identity, prescription and contour selection.", "options": ["True", "False"], "answer": 1}, {"id": "299", "lec": 6, "type": "tf", "q": "VMAT is defined as treatment delivery using only static, unmodulated fields.", "options": ["True", "False"], "answer": 1}, {"id": "300", "lec": 6, "type": "tf", "q": "A cumulative DVH does not retain spatial locations of dose regions.", "options": ["True", "False"], "answer": 0}, {"id": "307", "lec": 6, "type": "tf", "q": "IGRT can reveal anatomical changes that may not be corrected by simple translation.", "options": ["True", "False"], "answer": 0}, {"id": "320", "lec": 6, "type": "tf", "q": "The number of fractions is a component of a radiation prescription.", "options": ["True", "False"], "answer": 0}, {"id": "324", "lec": 6, "type": "tf", "q": "TCP and NTCP are model-based probabilities with different biological endpoints.", "options": ["True", "False"], "answer": 0}, {"id": "335", "lec": 6, "type": "tf", "q": "An acceptable average target dose does not exclude a clinically important cold spot.", "options": ["True", "False"], "answer": 0}, {"id": "337", "lec": 6, "type": "tf", "q": "Monitor units are the universal unit of the clinical prescription.", "options": ["True", "False"], "answer": 1}, {"id": "338", "lec": 6, "type": "tf", "q": "Increasing target dose necessarily reduces NTCP.", "options": ["True", "False"], "answer": 1}, {"id": "349", "lec": 6, "type": "tf", "q": "Adjuvant radiotherapy is defined exclusively as symptom relief.", "options": ["True", "False"], "answer": 1}, {"id": "003", "lec": 7, "type": "mcq", "q": "Which pair represents the principal gamma photon energies from Co-60 decay?", "options": ["59.4 and 73.8 MeV", "0.511 and 0.511 MeV", "1.17 and 1.33 MeV", "6 and 10 MeV"], "answer": 2}, {"id": "012", "lec": 7, "type": "mcq", "q": "Which beam characteristic motivates the use of protons for selected targets requiring controlled distal range?", "options": ["A necessarily uniform dose from skin to infinite depth", "A dose distribution independent of tissue density", "Continual radioactive decay inside the LINAC target", "A Bragg peak with energy-dependent range"], "answer": 3}, {"id": "023", "lec": 7, "type": "mcq", "q": "Which source continues to undergo nuclear transformations even when the treatment machine is switched off?", "options": ["An electron gun", "A sealed Co-60 source", "A kilovoltage X-ray tube", "A conventional LINAC photon target"], "answer": 1}, {"id": "025", "lec": 7, "type": "mcq", "q": "Why is the accelerating structure of a medical LINAC operated under vacuum?", "options": ["To flatten the photon fluence at the patient surface", "To measure tissue density before each fraction", "To reduce interactions of the electron beam with gas molecules", "To convert electrons into gamma rays by spontaneous decay"], "answer": 2}, {"id": "064", "lec": 7, "type": "mcq", "q": "Which physical characteristic makes electrons useful for selected superficial targets?", "options": ["Uniform deposition extending indefinitely through tissue", "A monoenergetic photon spectrum", "A radioactive half-life matching treatment duration", "Finite practical range with relatively rapid distal dose fall-off"], "answer": 3}, {"id": "066", "lec": 7, "type": "mcq", "q": "What does the designation 6 MV mean for a clinical LINAC photon beam?", "options": ["A monoenergetic 6 MeV photon line from nuclear decay", "A nominal beam quality produced by accelerated electrons, with a distribution of photon energies", "An activity of 6 million transformations per second", "A dose rate of 6 Gy per minute by definition"], "answer": 1}, {"id": "071", "lec": 7, "type": "mcq", "q": "Why is the kVp setting not the mean energy of photons emitted by an X-ray tube?", "options": ["Bremsstrahlung generates an energy spectrum and filtration alters it", "The tube voltage measures absorbed dose per MU", "The mean photon energy is the source half-life", "All emitted photons are at the peak tube voltage"], "answer": 0}, {"id": "074", "lec": 7, "type": "mcq", "q": "Which radionuclide emits low-energy photons and is described in the lecture for selected permanent implants?", "options": ["A tungsten LINAC target", "I-125", "Co-60", "Ir-192 exclusively"], "answer": 1}, {"id": "075", "lec": 7, "type": "mcq", "q": "Which machine component rotates the treatment head around the patient?", "options": ["Electron gun", "Couch top only", "Gantry", "Monitor chamber"], "answer": 2}, {"id": "083", "lec": 7, "type": "mcq", "q": "Which component consists of independently driven leaves for shaping irregular apertures?", "options": ["MLC", "Microwave magnetron", "Electron gun", "Primary source housing"], "answer": 0}, {"id": "092", "lec": 7, "type": "mcq", "q": "A LINAC calibration establishes a reference dose per MU. Why should that factor not be applied unconditionally to every point in a patient?", "options": ["Monitor units are the same physical quantity as Gy", "A calibration coefficient determines all patient tissue densities", "Depth, field geometry, tissue and beam conditions modify dose per MU", "The reference dose value is independent of irradiation conditions"], "answer": 2}, {"id": "096", "lec": 7, "type": "mcq", "q": "What is the principal function of accelerating RF electric fields as distinct from a bending magnet?", "options": ["The RF system shapes the patient's MLC aperture", "RF fields measure ionization charge; the bending magnet supplies all acceleration", "Both terminate dose at programmed MU", "RF fields supply electron energy gain; the bending magnet guides beam direction"], "answer": 3}, {"id": "106", "lec": 7, "type": "mcq", "q": "What does collimator rotation primarily change for a fixed gantry angle?", "options": ["The prescribed dose per fraction", "The radioactive activity of the source", "The direction of the gantry rotation axis through the room", "Orientation of the field-shaping system about the beam axis"], "answer": 3}, {"id": "108", "lec": 7, "type": "mcq", "q": "A detector check confirms correct central-axis reference output, but gantry-angle-dependent isocenter variation is detected. What is the implication?", "options": ["Geometric variation necessarily changes the monitor-unit prescription", "Output agreement proves radiation isocenter accuracy", "Dosimetric output and geometric accuracy are separate QA properties", "A central-axis dose test measures all rotational geometry"], "answer": 2}, {"id": "116", "lec": 7, "type": "mcq", "q": "Which distinction between a magnetron and a klystron is correct in medical LINAC design?", "options": ["Both produce therapeutic photons by nuclear decay", "A magnetron measures dose and a klystron shapes the patient field", "Both are identical passive collimators", "A magnetron can generate high-power RF; a klystron can amplify an input RF signal"], "answer": 3}, {"id": "129", "lec": 7, "type": "mcq", "q": "What fraction of initial activity remains after three physical half-lives?", "options": ["3/8", "1/6", "1/3", "1/8"], "answer": 3}, {"id": "132", "lec": 7, "type": "mcq", "q": "When a Co-60 unit is in the shielded beam-off state, what happens to the source activity?", "options": ["It becomes exactly zero until beam-on", "It is maintained constant by electrical power", "It continues to decrease according to radioactive decay", "It increases each time the source is shielded"], "answer": 2}, {"id": "135", "lec": 7, "type": "mcq", "q": "Why is a high-Z material typically used in the photon-production target?", "options": ["Energetic electron deceleration in the target efficiently produces bremsstrahlung", "It converts gamma rays into monitor units", "It produces therapeutic electrons exclusively through alpha decay", "It serves as a permanent implanted radionuclide"], "answer": 0}, {"id": "138", "lec": 7, "type": "mcq", "q": "Two radioactive sources have equal activity but different photon energies and treatment geometry. What can be inferred about target dose rate?", "options": ["Equal activity alone does not establish equal dose rate", "Equal activity implies equal dose rate at every source distance", "Dose rate depends only on radionuclide half-life at equal activity", "Photon energy determines dose rate independently of geometry"], "answer": 0}, {"id": "141", "lec": 7, "type": "mcq", "q": "A radioactive teletherapy source has an initial dose rate of 120 cGy/min for fixed geometry. After one half-life, what time is needed for 180 cGy?", "options": ["1.5 min", "3 min", "2 min", "6 min"], "answer": 1}, {"id": "147", "lec": 7, "type": "mcq", "q": "Which radionuclide has a half-life of approximately 73.8 days and is commonly used for HDR brachytherapy?", "options": ["Ir-192", "I-125", "Co-60", "A stable tungsten target"], "answer": 0}, {"id": "172", "lec": 7, "type": "mcq", "q": "Which basis best distinguishes megavoltage photon use from superficial kilovoltage irradiation?", "options": ["All photon beams have a sharp Bragg peak", "All kilovoltage X-rays and megavoltage photons have identical spectra", "The prescribed dose unit changes from Gy to Bq", "Their differing penetration and dose deposition characteristics"], "answer": 3}, {"id": "181", "lec": 7, "type": "mcq", "q": "Which unit expresses nuclear transformations per second?", "options": ["Becquerel", "Sievert", "Coulomb per kilogram", "Gray"], "answer": 0}, {"id": "186", "lec": 7, "type": "mcq", "q": "The number of radioactive nuclei falls to 25% of its initial value while λ remains constant. What happens to the activity?", "options": ["It falls to 25% of its initial value", "It remains constant because λ is constant", "It falls to 50% of its initial value", "It increases fourfold"], "answer": 0}, {"id": "187", "lec": 7, "type": "mcq", "q": "Which combination is associated with common clinical electron-mode beam formation?", "options": ["Photon target withdrawn/bypassed, scattering or scanning system, applicator/cutout", "Co-60 exposed source, flattening filter, implanted seeds", "MRI coil, CT scanner and brachytherapy afterloader", "Klystron removed, source implanted in tissue"], "answer": 0}, {"id": "189", "lec": 7, "type": "mcq", "q": "Which profile characteristic is expected for an unflattened clinical photon beam under reference conditions?", "options": ["A uniform zero dose outside and inside the field", "A forward-peaked profile rather than the conventional flattened profile", "A monoenergetic electron distribution", "An exactly flat profile by definition"], "answer": 1}, {"id": "193", "lec": 7, "type": "mcq", "q": "A flattened beam and FFF beam have the same nominal energy label. Why should their profiles not be assumed identical?", "options": ["The energy label alone specifies every field property", "A common nominal label proves identical off-axis dose distributions", "FFF mode prevents all off-axis radiation", "They use different head beam-shaping conditions, affecting off-axis fluence"], "answer": 3}, {"id": "208", "lec": 7, "type": "mcq", "q": "An interlock inhibits irradiation after detecting a component-position discrepancy. Which principle is appropriate?", "options": ["Continue the beam by bypassing the interlock", "A satisfactory TPS calculation overrides machine safety", "The fault must be investigated and resolved under the authorized safety procedure before clinical use", "Ignore the discrepancy if the prescription is correct"], "answer": 2}, {"id": "209", "lec": 7, "type": "mcq", "q": "Which property of a kilovoltage radiation beam can be modified by changing filtration?", "options": ["The spontaneous decay constant of the tube anode", "The clinical target contour", "Photon energy spectrum and beam quality", "The organ tissue-weighting factors"], "answer": 2}, {"id": "212", "lec": 7, "type": "mcq", "q": "A beam is delivered with the correct programmed MU but the leaf aperture is incorrect. Which conclusion follows?", "options": ["Spatial dose can be wrong despite correct integrated output", "Monitor-chamber agreement establishes target and OAR coverage", "Correct integrated output proves every aperture is accurate", "An aperture error affects monitor units but not spatial dose"], "answer": 0}, {"id": "217", "lec": 7, "type": "mcq", "q": "An FFF mode permits a higher nominal dose rate. Which conclusion about use of a flattened-beam model is correct?", "options": ["Removal of the filter eliminates the monitor-chamber function", "The flattened model can be used without validation", "Any output differences are independent of field size and position", "A separately appropriate commissioned model and verification are needed"], "answer": 3}, {"id": "248", "lec": 7, "type": "mcq", "q": "Which component injects electrons into a medical LINAC accelerating structure?", "options": ["Multileaf collimator", "Monitor chamber", "Electron gun", "Flattening filter"], "answer": 2}, {"id": "265", "lec": 7, "type": "tf", "q": "A calibrated monitor chamber proves safe and accurate delivery even if a required safety interlock indicates a fault.", "options": ["True", "False"], "answer": 1}, {"id": "271", "lec": 7, "type": "tf", "q": "Isocenter accuracy is relevant when the gantry rotates around a planned treatment geometry.", "options": ["True", "False"], "answer": 0}, {"id": "287", "lec": 7, "type": "tf", "q": "Filtration can affect the quality of kilovoltage X-ray spectra.", "options": ["True", "False"], "answer": 0}, {"id": "298", "lec": 7, "type": "tf", "q": "A conventional medical LINAC requires a radioactive isotope as its usual photon treatment source.", "options": ["True", "False"], "answer": 1}, {"id": "305", "lec": 7, "type": "tf", "q": "Activity is a rate of nuclear transformations, not a measure of energy imparted per unit mass.", "options": ["True", "False"], "answer": 0}, {"id": "315", "lec": 7, "type": "tf", "q": "Beam-off in a Co-60 teletherapy unit means radioactive decay stops.", "options": ["True", "False"], "answer": 1}, {"id": "318", "lec": 7, "type": "tf", "q": "The bending magnet is the principal source of electron acceleration energy.", "options": ["True", "False"], "answer": 1}, {"id": "319", "lec": 7, "type": "tf", "q": "Dynamic motion of individual MLC leaves cannot alter the spatial fluence pattern.", "options": ["True", "False"], "answer": 1}, {"id": "332", "lec": 7, "type": "tf", "q": "The physical half-life of Co-60 is longer than that of Ir-192.", "options": ["True", "False"], "answer": 0}, {"id": "341", "lec": 7, "type": "tf", "q": "FFF delivery removes the need for beam monitoring and clinical collimation.", "options": ["True", "False"], "answer": 1}, {"id": "342", "lec": 7, "type": "tf", "q": "A bremsstrahlung photon spectrum must have exactly the same energy for every photon.", "options": ["True", "False"], "answer": 1}, {"id": "351", "lec": 7, "type": "tf", "q": "Electron applicators and cutouts can define the treatment field near the patient.", "options": ["True", "False"], "answer": 0}, {"id": "021", "lec": 8, "type": "mcq", "q": "Which planning approach starts with dose objectives and searches for delivery parameters?", "options": ["Activity measurement", "CT image registration", "Inverse planning", "Forward planning only"], "answer": 2}, {"id": "022", "lec": 8, "type": "mcq", "q": "Why may two photon algorithms disagree close to a small field crossing a lung–soft-tissue interface?", "options": ["The algorithms depend only on geometric depth, not electron transport", "Correct HU assignment makes lateral electron transport irrelevant", "Identical beam geometry makes heterogeneity corrections equivalent", "They may model secondary-particle transport and heterogeneity differently"], "answer": 3}, {"id": "029", "lec": 8, "type": "mcq", "q": "In an optimization objective, what is the role of increasing a penalty weight?", "options": ["Change the final dose calculation grid resolution", "Increase the relative importance of that modeled objective", "Remove other objectives from the optimization automatically", "Guarantee a hard constraint regardless of competing objectives"], "answer": 1}, {"id": "034", "lec": 8, "type": "mcq", "q": "A narrow hot spot appears in a fine-grid calculation but not in a coarse-grid calculation. What is a plausible explanation?", "options": ["Coarse spatial sampling may miss localized dose features", "Grid refinement changes the actual delivered fluence", "Fine grids always introduce physically false hot spots", "Coarse sampling necessarily improves near-maximum-dose accuracy"], "answer": 0}, {"id": "038", "lec": 8, "type": "mcq", "q": "If pixel dimensions are 0.8 mm × 0.8 mm and slice thickness is 2.5 mm, what is the CT voxel volume?", "options": ["4.1 mm³", "1.6 mm³", "0.64 mm³", "2.0 mm³"], "answer": 1}, {"id": "039", "lec": 8, "type": "mcq", "q": "A structure has V30Gy = 12%. Which meaning is correct?", "options": ["The whole structure receives exactly 12 Gy", "30% of the structure receives at least 12 Gy", "The mean dose is 30 Gy", "12% of the structure receives at least 30 Gy"], "answer": 3}, {"id": "053", "lec": 8, "type": "mcq", "q": "A metal implant produces severe streak artifacts. What is an important potential consequence for planning?", "options": ["All metals are assigned water density automatically with no error", "Corrupted CT numbers may lead to inappropriate material assignment and dose calculation errors", "The artifacts only change the number of monitor units recorded by the chamber", "Metal artifacts always improve contour precision"], "answer": 1}, {"id": "056", "lec": 8, "type": "mcq", "q": "Which transformation is part of a rigid three-dimensional image registration?", "options": ["A change in the nominal physical dose unit", "Translation and rotation without local deformation", "Independent warping of each voxel by arbitrary local transformation", "Beam fluence optimization"], "answer": 1}, {"id": "058", "lec": 8, "type": "mcq", "q": "Which parameter specifies the thickness of a reconstructed CT section?", "options": ["Slice thickness", "Oxygen enhancement ratio", "Monitor unit", "Dose per fraction"], "answer": 0}, {"id": "059", "lec": 8, "type": "mcq", "q": "Which transport effect is especially relevant to dose calculations in low-density lung?", "options": ["Photon dose is independent of radiological path length", "All secondary electrons stop at their creation point", "Density changes only the visual color of the CT", "Increased range of secondary electrons and possible lateral disequilibrium"], "answer": 3}, {"id": "070", "lec": 8, "type": "mcq", "q": "In an idealized Monte Carlo comparison, histories increase by a factor of four. How does statistical uncertainty approximately change?", "options": ["It remains unchanged", "It is reduced by a factor of four", "It is reduced by a factor of two", "It doubles"], "answer": 2}, {"id": "076", "lec": 8, "type": "mcq", "q": "What CT artifact can occur when a patient's external contour extends beyond the acquired field of view?", "options": ["Radiolysis", "Truncation", "Geometric isocenter drift", "Reoxygenation"], "answer": 1}, {"id": "077", "lec": 8, "type": "mcq", "q": "A relative electron density of 0.70 is assigned to a tissue. What does the number mean?", "options": ["Its CT number must be +700 HU", "Electron density is 70% of the electron density of water", "The tissue receives 70% of the prescription dose", "Its mass density must be exactly 0.70 g/cm³ independent of composition"], "answer": 1}, {"id": "093", "lec": 8, "type": "mcq", "q": "Which comparison is correct for Acuros XB and Monte Carlo?", "options": ["Monte Carlo directly measures delivered dose in the patient", "Acuros requires no material or source modeling", "Acuros solves a transport equation numerically; Monte Carlo samples stochastic particle histories", "Both are identical pencil-beam algorithms"], "answer": 2}, {"id": "102", "lec": 8, "type": "mcq", "q": "If the prescription isodose exactly contains the entire target volume but extends significantly outside it, how does the Paddick CI behave?", "options": ["It is greater than 1 because the entire target is covered", "It becomes equal to the ICRU homogeneity index", "It is exactly 1 because coverage is complete", "It is below 1 because prescription-dose spill reduces conformity"], "answer": 3}, {"id": "104", "lec": 8, "type": "mcq", "q": "Which type of setup error is a persistent patient-specific mean displacement?", "options": ["Monte Carlo statistical uncertainty", "Random error only", "Systematic error", "Photon attenuation"], "answer": 2}, {"id": "107", "lec": 8, "type": "mcq", "q": "Using M = 2.5Σ + 0.7σ, which change reduces the calculated margin more if other inputs are fixed?", "options": ["Reduce σ by 1 mm", "Increase σ by 1 mm", "Reduce Σ by 1 mm", "Increase Σ by 1 mm"], "answer": 2}, {"id": "109", "lec": 8, "type": "mcq", "q": "Which feature distinguishes AAA from a simple pencil-beam dose model in heterogeneous tissues?", "options": ["AAA accounts more explicitly for anisotropic, density-dependent transport and lateral scatter", "AAA does not use any beam kernels", "AAA does not require beam commissioning", "Simple pencil beam exactly simulates each stochastic particle interaction"], "answer": 0}, {"id": "124", "lec": 8, "type": "mcq", "q": "What HU value is assigned approximately to water in the CT-number scale?", "options": ["+1000 HU", "−1000 HU", "+100 HU", "0 HU"], "answer": 3}, {"id": "126", "lec": 8, "type": "mcq", "q": "What attenuation coefficient is used as the reference in the HU formula?", "options": ["Linear attenuation coefficient of water", "Electron density of air", "Mass of the scanned patient", "Linear attenuation coefficient of lead"], "answer": 0}, {"id": "133", "lec": 8, "type": "mcq", "q": "A negative HU means the measured linear attenuation coefficient is generally what relative to water?", "options": ["Independent of water by definition", "Exactly equal to water", "Lower than that of water", "Higher than that of water"], "answer": 2}, {"id": "139", "lec": 8, "type": "mcq", "q": "A cumulative DVH reports D95% = 48 Gy for a 100 cm³ target. Which interpretation is correct?", "options": ["All 100 cm³ receives exactly 48 Gy", "95 Gy is delivered to 48% of the target", "Approximately 95 cm³ receives at least 48 Gy", "The mean target dose is necessarily 48 Gy"], "answer": 2}, {"id": "155", "lec": 8, "type": "mcq", "q": "A study compares AAA and Acuros XB to isolate the effect of the dose calculation algorithm. Which approach best supports the comparison?", "options": ["Change CT protocol and target margins between calculations", "Compare only the number of dose voxels without dose metrics", "Reoptimize each plan and change all beam angles and MU", "Keep CT, contours, geometry and MU fixed; match dose-reporting conventions and examine differences"], "answer": 3}, {"id": "161", "lec": 8, "type": "mcq", "q": "Why should a radiotherapy CT acquisition protocol be validated when changing kVp?", "options": ["CT numbers and the density/material calibration can change", "Changing kVp affects only voxel dimensions, not attenuation values", "The CT-number reference becomes independent of water attenuation", "The HU-to-density curve is universal across all spectra"], "answer": 0}, {"id": "167", "lec": 8, "type": "mcq", "q": "What does Σ represent in the stated van Herk population margin model?", "options": ["The variance of CT quantum noise", "A single random shift from one fraction", "The mean photon attenuation coefficient", "Population standard deviation of patient-specific mean errors"], "answer": 3}, {"id": "169", "lec": 8, "type": "mcq", "q": "What is the purpose of scanning a phantom containing tissue-equivalent inserts of known properties?", "options": ["To directly measure the patient's tumor oxygenation", "To eliminate the need for CT reconstruction", "To establish and validate HU-to-density/material conversion", "To establish the patient's biological α/β"], "answer": 2}, {"id": "183", "lec": 8, "type": "mcq", "q": "What quantity does D98% commonly represent for a target?", "options": ["Near-maximum dose", "Near-minimum dose", "Volume receiving 98 Gy", "Mean dose by definition"], "answer": 1}, {"id": "206", "lec": 8, "type": "mcq", "q": "Two patient groups have equal random error but different population systematic error. Which group requires the larger classic van Herk margin under the stated assumptions?", "options": ["The group with smaller systematic error", "Both groups regardless of systematic error", "The group with the greater number of fractions alone", "The group with greater systematic error"], "answer": 3}, {"id": "224", "lec": 8, "type": "mcq", "q": "Which measured datasets help commission a photon beam model?", "options": ["Only the planned treatment time", "Only the target size and cancer stage", "Depth doses, profiles and output factors", "Only histological images"], "answer": 2}, {"id": "234", "lec": 8, "type": "mcq", "q": "Plan A has a smaller ICRU HI but a lower Paddick CI than plan B. What is the correct interpretation?", "options": ["The lower CI establishes greater tumor radiosensitivity", "A necessarily has superior conformity and homogeneity", "A is more homogeneous by HI but less conformal by CI", "CI and HI always rank plans identically"], "answer": 2}, {"id": "246", "lec": 8, "type": "mcq", "q": "Which registration method estimates local anatomical deformation rather than a single global rotation/translation?", "options": ["Forward planning", "Deformable registration", "Rigid registration", "Reference output calibration"], "answer": 1}, {"id": "254", "lec": 8, "type": "mcq", "q": "Which DVH metric is commonly used as a near-maximum target dose?", "options": ["D95%", "V2Gy", "D98%", "D2%"], "answer": 3}, {"id": "263", "lec": 8, "type": "tf", "q": "HU is a direct measurement of electron density without calibration.", "options": ["True", "False"], "answer": 1}, {"id": "278", "lec": 8, "type": "tf", "q": "Random setup error is defined as the persistent patient-specific mean displacement across fractions.", "options": ["True", "False"], "answer": 1}, {"id": "279", "lec": 8, "type": "tf", "q": "Simulation CT establishes a spatial reference for treatment planning.", "options": ["True", "False"], "answer": 0}, {"id": "292", "lec": 8, "type": "tf", "q": "Motion artifacts can affect the reliability of CT anatomy used for planning.", "options": ["True", "False"], "answer": 0}, {"id": "302", "lec": 8, "type": "tf", "q": "Monte Carlo statistical uncertainty generally decreases as more histories are sampled.", "options": ["True", "False"], "answer": 0}, {"id": "303", "lec": 8, "type": "tf", "q": "A HU-to-material mapping validated for one CT protocol is necessarily unaffected by a change in imaging protocol.", "options": ["True", "False"], "answer": 1}, {"id": "309", "lec": 8, "type": "tf", "q": "Changing mAs can influence CT quantum noise.", "options": ["True", "False"], "answer": 0}, {"id": "321", "lec": 8, "type": "tf", "q": "Clinical TPS commissioning and optimization of an individual patient plan are distinct activities.", "options": ["True", "False"], "answer": 0}, {"id": "329", "lec": 8, "type": "tf", "q": "The classic van Herk margin formula is universally valid for every SBRT and motion scenario.", "options": ["True", "False"], "answer": 1}, {"id": "340", "lec": 8, "type": "tf", "q": "A Paddick CI of 1 indicates ideal prescription isodose conformity under that metric, but does not prove the plan meets all clinical criteria.", "options": ["True", "False"], "answer": 0}, {"id": "347", "lec": 8, "type": "tf", "q": "Forward planning involves selecting beam parameters before evaluating calculated dose.", "options": ["True", "False"], "answer": 0}, {"id": "354", "lec": 8, "type": "tf", "q": "The ICRU homogeneity index can be ideal while prescription isodose spill outside the target remains considerable.", "options": ["True", "False"], "answer": 0}];
+
+    // محرك التأثيرات الصوتية والاهتزاز (Web Audio API)
+    const QuizFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getCtx() {
+        if (!enabled) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, duration, delay, type, volume) {
+        const audio = getCtx();
+        if (!audio) return;
+        const start = audio.currentTime + delay;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.03);
+      }
+
+      function launchConfetti() {
+        const layer = document.createElement("div");
+        layer.className = "confetti-layer";
+        const palette = ["#0f766e", "#1f4f73", "#22c55e", "#eab308", "#38bdf8"];
+        for (let i = 0; i < 24; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "%";
+          piece.style.background = palette[i % palette.length];
+          piece.style.animationDelay = (Math.random() * 0.22) + "s";
+          layer.appendChild(piece);
+        }
+        document.body.appendChild(layer);
+        setTimeout(() => layer.remove(), 1450);
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          return enabled;
+        },
+        correct() {
+          playTone(523.25, 0.12, 0.00, "triangle", 0.16);
+          playTone(659.25, 0.12, 0.10, "triangle", 0.16);
+          playTone(783.99, 0.22, 0.20, "triangle", 0.17);
+          if (navigator.vibrate) navigator.vibrate(55);
+          launchConfetti();
+        },
+        wrong() {
+          playTone(230, 0.16, 0.00, "sawtooth", 0.10);
+          playTone(170, 0.26, 0.13, "sawtooth", 0.10);
+          if (navigator.vibrate) navigator.vibrate([85, 45, 85]);
+        }
+      };
+    })();
+
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      lecNum: null,
+      type: "both",
+      order: "shuffle",
+      split: "full",
+      part1Pool: [],
+      part2Pool: [],
+      activePool: [],
+      idx: 0,
+      locked: false,
+      timer: null,
+      sec: 40,
+      results: [],
+      isPart1Run: false,
+      isRetryRun: false
+    };
+
+    function showScreen(id) {
+      ["screenLectures", "screenSettings", "screenQuiz", "screenResult"].forEach(s => {
+        $(s).classList.add("hidden");
+      });
+      const el = $(id);
+      el.classList.remove("hidden");
+      // إعادة تشغيل أنيميشن الظهور
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // زر الصوت
+    $("soundToggle").addEventListener("click", () => {
+      const on = QuizFX.toggle();
+      $("soundToggle").classList.toggle("muted", !on);
+      $("soundIcon").textContent = on ? "🔊" : "🔇";
+      $("soundLabel").textContent = on ? "الصوت مفعّل" : "الصوت مكتوم";
+    });
+
+    // بناء بطاقات المحاضرات (1 إلى 8 فقط بدون دمج)
+    function renderLectures() {
+      const grid = $("lecturesGrid");
+      grid.innerHTML = "";
+      LECTURES.forEach(lec => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "lec-card";
+        card.innerHTML = `
+          <div class="lec-head">
+            <span class="lec-badge">المحاضرة ${lec.num}</span>
+            <span class="lec-count">${lec.total} سؤالاً</span>
+          </div>
+          <div class="lec-title">${lec.title}</div>
+          <div class="lec-meta">اختيار من متعدد: ${lec.mcqCount} • صح أو خطأ: ${lec.tfCount}</div>
+        `;
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".lec-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          setTimeout(() => openSettings(lec.num), 140);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function getFilteredBasePool() {
+      let pool = QUESTIONS.filter(q => q.lec === state.lecNum);
+      if (state.type !== "both") {
+        pool = pool.filter(q => q.type === state.type);
+      }
+      return pool;
+    }
+
+    function updateSplitLabels() {
+      const base = getFilteredBasePool();
+      const total = base.length;
+      const half1 = Math.ceil(total / 2);
+      const half2 = total - half1;
+      $("labelFull").textContent = `${total} سؤالاً`;
+      $("labelPart1").textContent = `أول ${half1} سؤالاً`;
+      $("labelPart2").textContent = `آخر ${half2} سؤالاً`;
+    }
+
+    function openSettings(lecNum) {
+      state.lecNum = lecNum;
+      const lec = LECTURES.find(l => l.num === lecNum);
+      $("selectedLecAr").textContent = `المحاضرة ${lec.num}`;
+      $("selectedLecEn").textContent = lec.title;
+      $("countBoth").textContent = `${lec.total} سؤالاً`;
+      $("countMcq").textContent = `${lec.mcqCount} سؤالاً`;
+      $("countTf").textContent = `${lec.tfCount} سؤالاً`;
+      updateSplitLabels();
+      showScreen("screenSettings");
+    }
+
+    function bindChoiceGroup(containerId, key, onChange) {
+      const container = $(containerId);
+      container.querySelectorAll(".choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.dataset.value;
+          if (onChange) onChange();
+        });
+      });
+    }
+
+    bindChoiceGroup("typeChoices", "type", updateSplitLabels);
+    bindChoiceGroup("orderChoices", "order");
+    bindChoiceGroup("splitChoices", "split");
+
+    $("backToLectures").addEventListener("click", () => showScreen("screenLectures"));
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    $("startQuizBtn").addEventListener("click", () => {
+      let base = getFilteredBasePool();
+      if (state.order === "shuffle") {
+        base = shuffleArray(base);
+      }
+      const half1 = Math.ceil(base.length / 2);
+      state.part1Pool = base.slice(0, half1);
+      state.part2Pool = base.slice(half1);
+      state.isRetryRun = false;
+
+      if (state.split === "part1") {
+        state.isPart1Run = true;
+        startPool(state.part1Pool);
+      } else if (state.split === "part2") {
+        state.isPart1Run = false;
+        startPool(state.part2Pool);
+      } else {
+        state.isPart1Run = false;
+        startPool(base);
+      }
+    });
+
+    function startPool(pool) {
+      state.activePool = pool;
+      state.idx = 0;
+      state.results = [];
+      showScreen("screenQuiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(state.timer);
+      state.locked = false;
+      state.sec = 40;
+      $("timerSec").textContent = "40";
+      $("timerBadge").classList.remove("low");
+      $("nextQuestionBtn").disabled = true;
+      $("feedbackBar").classList.add("hidden");
+      $("questionCard").classList.remove("shake");
+
+      const item = state.activePool[state.idx];
+      if (!item) {
+        showResults();
+        return;
+      }
+
+      const currentNum = state.idx + 1;
+      const total = state.activePool.length;
+      $("quizHeaderInfo").textContent = `المحاضرة ${item.lec} • السؤال ${currentNum} من ${total}`;
+      $("progressFill").style.width = `${((currentNum - 1) / total) * 100}%`;
+      $("qTag").textContent = item.type === "mcq" ? `MCQ • #${item.id}` : `True / False • #${item.id}`;
+      $("qText").textContent = item.q;
+
+      const box = $("optionsContainer");
+      box.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        const label = item.type === "mcq" ? letters[i] : (i === 0 ? "T" : "F");
+        btn.innerHTML = `<span class="opt-letter">${label}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => handleAnswer(i, btn));
+        box.appendChild(btn);
+      });
+
+      state.timer = setInterval(() => {
+        state.sec -= 1;
+        $("timerSec").textContent = String(state.sec);
+        if (state.sec <= 10) $("timerBadge").classList.add("low");
+        if (state.sec <= 0) {
+          clearInterval(state.timer);
+          if (!state.locked) handleAnswer(-1, null);
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(chosenIdx, clickedBtn) {
+      if (state.locked) return;
+      state.locked = true;
+      clearInterval(state.timer);
+
+      const item = state.activePool[state.idx];
+      const buttons = [...$("optionsContainer").querySelectorAll(".option-btn")];
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = chosenIdx === item.answer;
+      if (buttons[item.answer]) buttons[item.answer].classList.add("correct");
+
+      const fb = $("feedbackBar");
+      fb.classList.remove("hidden", "ok", "bad");
+
+      if (isCorrect) {
+        fb.classList.add("ok");
+        fb.textContent = "إجابة صحيحة! أحسنت.";
+        QuizFX.correct();
+      } else {
+        if (clickedBtn) clickedBtn.classList.add("wrong");
+        $("questionCard").classList.add("shake");
+        fb.classList.add("bad");
+        fb.textContent = chosenIdx === -1
+          ? `انتهى الوقت! الإجابة الصحيحة هي: ${item.options[item.answer]}`
+          : `إجابة غير صحيحة. الإجابة الصحيحة هي: ${item.options[item.answer]}`;
+        QuizFX.wrong();
+      }
+
+      state.results.push({ item, chosenIdx, isCorrect });
+      const isLast = state.idx === state.activePool.length - 1;
+      $("nextQuestionBtn").textContent = isLast ? "عرض النتيجة النهائية" : "السؤال التالي";
+      $("nextQuestionBtn").disabled = false;
+      $("progressFill").style.width = `${((state.idx + 1) / state.activePool.length) * 100}%`;
+    }
+
+    $("nextQuestionBtn").addEventListener("click", () => {
+      state.idx += 1;
+      if (state.idx >= state.activePool.length) {
+        showResults();
+      } else {
+        renderQuestion();
+      }
+    });
+
+    $("finishEarlyBtn").addEventListener("click", showResults);
+
+    function showResults() {
+      clearInterval(state.timer);
+      const total = state.results.length;
+      const correctCount = state.results.filter(r => r.isCorrect).length;
+      const wrongCount = total - correctCount;
+      const pct = total ? Math.round((correctCount / total) * 100) : 0;
+
+      $("scorePct").textContent = `${pct}%`;
+      $("statTotal").textContent = String(total);
+      $("statCorrect").textContent = String(correctCount);
+      $("statWrong").textContent = String(wrongCount);
+
+      if (pct >= 90) $("scoreMessage").textContent = "أداء متميز جداً، أحسنت الإتقان!";
+      else if (pct >= 75) $("scoreMessage").textContent = "نتيجة جيدة جداً، واصل المراجعة.";
+      else if (pct >= 50) $("scoreMessage").textContent = "مستوى مقبول، يُنصح بمراجعة الأسئلة الخاطئة.";
+      else $("scoreMessage").textContent = "تحتاج إلى مراجعة إضافية لهذه المحاضرة.";
+
+      // إظهار خيار متابعة الجزء الثاني بعد إنهاء الجزء الأول فقط
+      const nextBanner = $("nextPartBanner");
+      if (state.isPart1Run && !state.isRetryRun && state.part2Pool.length > 0) {
+        const remain = state.part2Pool.length;
+        $("nextPartText").textContent = `أتممت الجزء الأول بنجاح! هل ترغب في إكمال الـ ${remain} سؤالاً المتبقية من المحاضرة الآن؟`;
+        $("startPart2Btn").textContent = `ابدأ الجزء الثاني (${remain} سؤالاً)`;
+        nextBanner.classList.remove("hidden");
+      } else {
+        nextBanner.classList.add("hidden");
+      }
+
+      const wrongItems = state.results.filter(r => !r.isCorrect);
+      const reviewList = $("reviewList");
+      reviewList.innerHTML = "";
+
+      if (wrongItems.length === 0) {
+        reviewList.innerHTML = `<div class="empty-ok">رائع! جميع إجاباتك صحيحة ولا توجد أخطاء لمراجعتها.</div>`;
+      } else {
+        wrongItems.forEach(r => {
+          const card = document.createElement("div");
+          card.className = "review-card";
+          const mineText = r.chosenIdx === -1 ? "لم تتم الإجابة (انتهى الوقت)" : r.item.options[r.chosenIdx];
+          card.innerHTML = `
+            <div class="review-q">[#${r.item.id}] ${r.item.q}</div>
+            <div class="review-ans mine">Your answer: ${mineText}</div>
+            <div class="review-ans good">Correct answer: ${r.item.options[r.item.answer]}</div>
+          `;
+          reviewList.appendChild(card);
+        });
+      }
+
+      $("retryWrongBtn").disabled = wrongItems.length === 0;
+      $("retryWrongBtn").onclick = () => {
+        state.isRetryRun = true;
+        state.isPart1Run = false;
+        startPool(wrongItems.map(r => r.item));
+      };
+
+      showScreen("screenResult");
+    }
+
+    $("startPart2Btn").addEventListener("click", () => {
+      state.isPart1Run = false;
+      state.isRetryRun = false;
+      startPool(state.part2Pool);
+    });
+
+    $("exitAfterPart1Btn").addEventListener("click", () => showScreen("screenLectures"));
+    $("homeBtn").addEventListener("click", () => showScreen("screenLectures"));
+
+    renderLectures();
+  </script>
+</body>
+</html>
